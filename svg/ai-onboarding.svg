@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" preserveAspectRatio="xMidYMid meet">
+<style>
+  @keyframes ao-b1 {
+    0%,100% { transform: translateX(-20px); opacity: 0; }
+    15%,75% { transform: translateX(0);     opacity: 1; }
+  }
+  @keyframes ao-b2 {
+    0%,30%  { transform: translateX(20px); opacity: 0; }
+    45%,85% { transform: translateX(0);    opacity: 1; }
+    100%    { transform: translateX(20px); opacity: 0; }
+  }
+  @keyframes ao-type {
+    0%   { stroke-dashoffset: 90; }
+    55%  { stroke-dashoffset: 0; }
+    80%  { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 90; }
+  }
+  @keyframes ao-dot {
+    0%,100% { opacity: .25; r: 4; }
+    50%     { opacity: 1;   r: 5; }
+  }
+  @keyframes ao-face { 0%,100%{opacity:.8} 48%,52%{opacity:0} }
+  .ao-bub1 { animation: ao-b1 4s ease-in-out infinite; }
+  .ao-bub2 { animation: ao-b2 4s ease-in-out infinite; }
+  .ao-l1 { stroke-dasharray: 90; animation: ao-type 4s ease-in-out infinite 0s; }
+  .ao-l2 { stroke-dasharray: 65; stroke-dashoffset: 65; animation: ao-type 4s ease-in-out infinite .2s; }
+  .ao-l3 { stroke-dasharray: 90; animation: ao-type 4s ease-in-out infinite 1.8s; }
+  .ao-l4 { stroke-dasharray: 65; stroke-dashoffset: 65; animation: ao-type 4s ease-in-out infinite 2s; }
+  .ao-dp1 { animation: ao-dot 1.6s ease-in-out infinite 0s; }
+  .ao-dp2 { animation: ao-dot 1.6s ease-in-out infinite .4s; }
+  .ao-dp3 { animation: ao-dot 1.6s ease-in-out infinite .8s; }
+  .ao-dp4 { animation: ao-dot 1.6s ease-in-out infinite 1.2s; }
+  .ao-blink { animation: ao-face 3.5s ease-in-out infinite 2s; }
+</style>
+
+<rect x="0" y="0" width="240" height="180" fill="#06B6D4"/>
+
+<!-- Chat bubble 1 (left, slides in) -->
+<g class="ao-bub1">
+  <rect x="24" y="18" width="144" height="36" rx="12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="43.2" y1="32.4" x2="132" y2="32.4" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2" class="ao-l1"/>
+  <line x1="43.2" y1="43.2" x2="108"  y2="43.2" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2" class="ao-l2"/>
+</g>
+
+<!-- Chat bubble 2 (right, slides in) -->
+<g class="ao-bub2">
+  <rect x="67.2" y="68.4" width="144" height="36" rx="12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="86.4" y1="82.8" x2="175.2" y2="82.8" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2" class="ao-l3"/>
+  <line x1="86.4" y1="93.6" x2="151.2" y2="93.6" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2" class="ao-l4"/>
+</g>
+
+<!-- Avatar face -->
+<circle cx="43.2" cy="95.4" r="19.2" fill="none" stroke="#fff" stroke-width="1.5"/>
+<!-- eyes (blink) -->
+<g class="ao-blink">
+  <line x1="37" y1="92" x2="37" y2="99" stroke="#fff" stroke-width="1"/>
+  <line x1="49" y1="92" x2="49" y2="99" stroke="#fff" stroke-width="1"/>
+</g>
+<path d="M35,103 Q43.2,108 51.4,103" fill="none" stroke="#fff" stroke-width="1"/>
+
+<!-- Progress step dots -->
+<circle cx="72"  cy="140.4" r="5" fill="#fff" stroke="#ffffffaa" stroke-width="1.5" opacity=".9" class="ao-dp1"/>
+<circle cx="96"  cy="140.4" r="5" fill="#fff" stroke="#ffffffaa" stroke-width="1.5" opacity=".9" class="ao-dp2"/>
+<circle cx="120" cy="140.4" r="5" fill="none" stroke="#ffffffaa" stroke-width="1.5" class="ao-dp3"/>
+<circle cx="144" cy="140.4" r="5" fill="none" stroke="#ffffffaa" stroke-width="1.5" class="ao-dp4"/>
+</svg>

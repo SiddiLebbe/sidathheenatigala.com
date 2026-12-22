@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seamless Debit Card Management &mdash; Sidath Heenatigala</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <meta name="theme-color" content="#252525" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="How I led the UX strategy and design of Genie&rsquo;s debit card management system &mdash; Sri Lanka&rsquo;s first PCI-DSS-certified fintech super app." />
+  <meta property="og:title" content="Seamless Debit Card Management &mdash; Sidath Heenatigala" />
+  <meta property="og:description" content="Zero-to-one card management for Genie, Dialog Axiata&rsquo;s flagship fintech app." />
+  <meta property="og:url" content="https://sidathheenatigala.com/seamless-debit-card-management" />
+  <link rel="canonical" href="https://sidathheenatigala.com/seamless-debit-card-management" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fustat:wght@200;300;400;500;600;700;800&family=Azeret+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="case-study.css" />
+</head>
+<body class="cs-body">
+
+  <!-- ── HAMBURGER MENU BACKDROP ── -->
+  <div class="cs-menu-backdrop" id="cs-menu-backdrop"></div>
+
+  <!-- ── HAMBURGER MENU ── -->
+  <div class="cs-menu" id="cs-menu" role="dialog" aria-modal="true" aria-label="All products" aria-hidden="true">
+    <div class="cs-menu-products">
+      <a href="/seamless-debit-card-management" class="cs-menu-product" style="--product-color:#3d7eff; --row-i:0">
+        <span class="cs-menu-product-name">Seamless debit card management experience</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product cs-menu-product--soon" style="--product-color:#22c55e; --row-i:1">
+        <span class="cs-menu-product-name">Digital stock trading experience</span>
+        <span class="cs-menu-coming-soon">Coming soon</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product cs-menu-product--soon" style="--product-color:#06b6d4; --row-i:2">
+        <span class="cs-menu-product-name">AI-driven onboarding assistant</span>
+        <span class="cs-menu-coming-soon">Coming soon</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product cs-menu-product--soon" style="--product-color:#a855f7; --row-i:3">
+        <span class="cs-menu-product-name">AI-powered student assistant</span>
+        <span class="cs-menu-coming-soon">Coming soon</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product cs-menu-product--soon" style="--product-color:#f97316; --row-i:4">
+        <span class="cs-menu-product-name">Shared mobility for everyday travel</span>
+        <span class="cs-menu-coming-soon">Coming soon</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product cs-menu-product--soon" style="--product-color:#6366f1; --row-i:5">
+        <span class="cs-menu-product-name">Automated insurance estimate</span>
+        <span class="cs-menu-coming-soon">Coming soon</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product cs-menu-product--soon" style="--product-color:#ef4444; --row-i:6">
+        <span class="cs-menu-product-name">Temperature Monitoring System</span>
+        <span class="cs-menu-coming-soon">Coming soon</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product cs-menu-product--soon" style="--product-color:#84cc16; --row-i:7">
+        <span class="cs-menu-product-name">Car Battery Health Monitoring System</span>
+        <span class="cs-menu-coming-soon">Coming soon</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+    </div>
+  </div>
+
+  <!-- ── LIGHTBOX ── -->
+  <div class="cs-lightbox" id="cs-lightbox" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
+    <div class="cs-lightbox-backdrop" id="cs-lightbox-backdrop"></div>
+    <div class="cs-lightbox-stage">
+      <button class="cs-lightbox-close" id="cs-lightbox-close" aria-label="Close image">&times;</button>
+      <img src="" alt="" class="cs-lightbox-img" id="cs-lightbox-img" />
+      <p class="cs-lightbox-caption" id="cs-lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ── AI SUMMARY FLOATING BUTTON ── -->
+  <button class="cs-summary-fab" id="cs-summary-fab" aria-label="Open AI summary">
+    <img src="images/ai-summary.svg" alt="" width="64" height="64">
+  </button>
+
+  <!-- ── SUMMARY MODAL ── -->
+  <div class="cs-summary-modal" id="cs-summary-modal" role="dialog" aria-modal="true" aria-label="AI Summary" aria-hidden="true">
+    <div class="cs-summary-backdrop" id="cs-summary-backdrop"></div>
+    <div class="cs-summary-panel">
+      <div class="cs-summary-header">
+        <div class="cs-summary-title">
+          <img src="images/ai-sparkle.svg" width="20" height="20" alt="" style="display:block;">
+          <span>AI Summary</span>
+        </div>
+        <button class="cs-summary-close" id="cs-summary-close" aria-label="Close summary">
+          <img src="images/cs-icon-close.svg" alt="" />
+          <span>close</span>
+        </button>
+      </div>
+      <div class="cs-summary-body">
+        <h2 class="cs-summary-case-title">Seamless Debit Card Management</h2>
+        <p class="cs-summary-lead">Zero-to-one UX for Genie &mdash; Sri Lanka&rsquo;s first PCI-DSS-certified fintech super app &mdash; in a market where no local precedent existed.</p>
+
+        <div class="cs-summary-section">
+          <h3>The challenge</h3>
+          <p>Genie had 400,000+ users but no in-app way to manage debit cards. Freezing a lost card, requesting a replacement, or setting spending limits required a 30-minute phone call. In a fraud event, that delay was dangerous.</p>
+        </div>
+        <div class="cs-summary-section">
+          <h3>The platform stakes</h3>
+          <p>Rs. 10B+ in transactions, 90+ billers, PCI-DSS certified &mdash; and the first Sri Lankan app with Visa Card-on-File tokenization. Card management had to be worthy of that infrastructure.</p>
+        </div>
+        <div class="cs-summary-section">
+          <h3>Research findings</h3>
+          <ul>
+            <li>75% of users waited too long on the phone for card help</li>
+            <li>36% lacked knowledge in genuine card emergencies</li>
+            <li>28% couldn&rsquo;t identify suspicious transactions in real time</li>
+          </ul>
+        </div>
+        <div class="cs-summary-section">
+          <h3>Features built</h3>
+          <ul>
+            <li>Freeze/unfreeze toggle + card replacement flow</li>
+            <li>Real-time fraud alerts with map-based merchant context</li>
+            <li>Category-level spending limits with sliders</li>
+            <li>Card-linked platform visibility and blocking</li>
+          </ul>
+        </div>
+        <div class="cs-summary-section">
+          <h3>Hardest design challenge</h3>
+          <p>Users with multiple savings accounts linked to one card. The solution: one card, one mental model &mdash; with an account-switching bottom sheet at transaction time. This unexpectedly drove new savings account creation post-launch.</p>
+        </div>
+        <div class="cs-summary-section">
+          <h3>Impact</h3>
+          <ul>
+            <li>Significant reduction in card-related support calls</li>
+            <li>Notable uplift in new savings account creation</li>
+            <li>High user satisfaction, especially from security-conscious users</li>
+          </ul>
+        </div>
+        <div class="cs-summary-section">
+          <h3>Key learning</h3>
+          <p>The multi-account edge case only surfaced in prototype testing. Users earlier, always. Compliance treated as a design partner &mdash; not a constraint to route around &mdash; produced better outcomes faster.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MAIN CONTENT ── -->
+  <div class="cs-main" id="cs-main">
+
+    <!-- ── NAV ── -->
+    <nav class="nav cs-nav" id="cs-nav">
+      <div class="wrap nav-inner">
+        <button class="cs-close-btn" id="cs-close" aria-label="Close case study">
+          <img src="images/cs-icon-close.svg" alt="" class="cs-close-icon" />
+          <span class="cs-close-label">close</span>
+        </button>
+        <span class="cs-nav-menu-label">Product stories</span>
+        <div class="cs-social-picker social-picker" id="cs-social-picker">
+          <button class="cs-menu-trigger hero-menu-btn" id="cs-menu-trigger" aria-label="Follow me" aria-haspopup="true" aria-expanded="false">
+            <svg class="hero-menu-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="ham-line ham-line--top" d="M4 8H28" stroke="white" stroke-width="2.66667" stroke-linecap="round"/><path class="ham-line ham-line--mid" d="M4 16H28" stroke="white" stroke-width="2.66667" stroke-linecap="round"/><path class="ham-line ham-line--bot" d="M4 24H28" stroke="white" stroke-width="2.66667" stroke-linecap="round"/></svg>
+          </button>
+          <div class="social-picker__menu cs-stories-menu" id="cs-social-picker-menu" role="menu">
+            <p class="cs-stories-label">Product Stories</p>
+            <a class="cs-stories-item cs-stories-item--active" href="/seamless-debit-card-management" role="menuitem"><span class="cs-stories-dot" style="background:#3d7eff"></span>Seamless debit card management experience</a>
+            <a class="cs-stories-item" href="/aligning-product-marketing-&-growth" role="menuitem"><span class="cs-stories-dot" style="background:#22c55e"></span>Aligning product, marketing &amp; growth</a>
+          </div>
+        </div>
+        <button class="cs-nav-menu-close" id="cs-nav-menu-close" aria-label="Close menu">
+          <img src="images/cs-icon-close.svg" alt="" class="cs-menu-close-icon" />
+          <span class="cs-menu-close-text">close</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="cs-menu-spacer" id="cs-menu-spacer"></div>
+
+    <!-- ── HERO ── -->
+    <div class="cs-hero cs-hero--blue">
+      <div class="wrap cs-hero-inner">
+        <div class="cs-hero-text">
+          <h1 class="cs-hero-title">
+            Seamless debit card<br>
+            <span class="cs-blue-dark">management experience</span>
+          </h1>
+          <div class="cs-hero-tag">A Fintech Case Study</div>
+        </div>
+        <!-- Animated card SVG illustration -->
+        <svg class="cs-hero-img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" aria-hidden="true">
+          <style>
+            @keyframes cd-float  { 0%,100%{transform:translateY(0)}   50%{transform:translateY(-8px)} }
+            @keyframes cd-blink  { 0%,90%,100%{opacity:1} 95%{opacity:0.2} }
+            @keyframes cd-scan   { 0%{transform:translateY(0)} 100%{transform:translateY(60px)} }
+            @keyframes cd-pulse  { 0%,100%{r:6;opacity:.9} 50%{r:9;opacity:.4} }
+            @keyframes cd-shimmer{ 0%{transform:translateX(-100%)} 100%{transform:translateX(400%)} }
+            @keyframes cd-tap    { 0%,100%{opacity:0;transform:scale(0.7)} 50%{opacity:.8;transform:scale(1)} }
+            .cd-card { animation: cd-float 3.5s ease-in-out infinite; transform-origin: 240px 180px; }
+            .cd-cursor { animation: cd-blink 2.8s ease-in-out infinite 1s; }
+            .cd-dot { animation: cd-pulse 1.8s ease-in-out infinite; }
+            .cd-tap { animation: cd-tap 2.2s ease-in-out infinite 0.4s; }
+          </style>
+          <!-- Card body -->
+          <g class="cd-card">
+            <rect x="100" y="80" width="280" height="170" rx="16" fill="none" stroke="#fff" stroke-width="2" opacity=".9"/>
+            <!-- Chip -->
+            <rect x="128" y="110" width="40" height="30" rx="4" fill="none" stroke="#fff" stroke-width="1.6" opacity=".85"/>
+            <line x1="148" y1="110" x2="148" y2="140" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <line x1="128" y1="125" x2="168" y2="125" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <!-- Card number dots -->
+            <circle cx="190" cy="185" r="3" fill="#fff" opacity=".7"/>
+            <circle cx="200" cy="185" r="3" fill="#fff" opacity=".7"/>
+            <circle cx="210" cy="185" r="3" fill="#fff" opacity=".7"/>
+            <circle cx="220" cy="185" r="3" fill="#fff" opacity=".7"/>
+            <circle cx="238" cy="185" r="3" fill="#fff" opacity=".7"/>
+            <circle cx="248" cy="185" r="3" fill="#fff" opacity=".7"/>
+            <circle cx="258" cy="185" r="3" fill="#fff" opacity=".7"/>
+            <circle cx="268" cy="185" r="3" fill="#fff" opacity=".7"/>
+            <circle cx="286" cy="185" r="3" fill="#fff" opacity=".7"/>
+            <circle cx="296" cy="185" r="3" fill="#fff" opacity=".7"/>
+            <circle cx="306" cy="185" r="3" fill="#fff" opacity=".7"/>
+            <circle cx="316" cy="185" r="3" fill="#fff" opacity=".7"/>
+            <!-- Last 4 digits -->
+            <text x="334" y="190" font-size="14" fill="#fff" opacity=".9" font-family="monospace" letter-spacing="2">4291</text>
+            <!-- Expiry -->
+            <text x="128" y="220" font-size="10" fill="#fff" opacity=".6" font-family="monospace">VALID THRU</text>
+            <text x="128" y="233" font-size="12" fill="#fff" opacity=".85" font-family="monospace">12/27</text>
+            <!-- Visa logo area -->
+            <text x="320" y="233" font-size="16" fill="#fff" opacity=".8" font-family="serif" font-style="italic" font-weight="bold">VISA</text>
+            <!-- NFC symbol -->
+            <path d="M340,108 Q350,118 340,128" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7" stroke-linecap="round"/>
+            <path d="M346,104 Q360,118 346,132" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5" stroke-linecap="round"/>
+            <path d="M352,100 Q370,118 352,136" fill="none" stroke="#fff" stroke-width="1.5" opacity=".3" stroke-linecap="round"/>
+          </g>
+          <!-- Freeze toggle pill -->
+          <rect x="140" y="270" width="100" height="32" rx="16" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
+          <circle class="cd-dot" cx="222" cy="286" r="6" fill="#fff" opacity=".9"/>
+          <text x="152" y="291" font-size="11" fill="#fff" opacity=".7" font-family="sans-serif">Freeze</text>
+          <!-- Tap / approve circle -->
+          <circle class="cd-tap" cx="340" cy="286" r="22" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
+          <text x="328" y="291" font-size="11" fill="#fff" opacity=".85" font-family="sans-serif">&#10003; OK</text>
+          <!-- Alert badge -->
+          <rect x="355" y="68" width="68" height="28" rx="8" fill="#fff" fill-opacity=".15" stroke="#fff" stroke-width="1.2" opacity=".8"/>
+          <circle cx="368" cy="82" r="4" fill="#ef4444" opacity=".9"/>
+          <text x="378" y="87" font-size="10" fill="#fff" opacity=".85" font-family="sans-serif">Alert!</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ── INTRO ── -->
+    <section class="wrap cs-intro">
+      <p class="cs-intro-heading" data-reveal style="--delay:0.05s">Designing debit card management for a fintech platform that had no local precedent.</p>
+      <p class="cs-body-text" data-reveal style="--delay:0.15s">I led the UX strategy and design of a full debit card management system within Genie &mdash; Dialog Axiata&rsquo;s flagship fintech super app and Sri Lanka&rsquo;s first PCI-DSS-certified payment platform. This was a zero-to-one feature in a market where no local app had done it before. The challenge wasn&rsquo;t just visual design &mdash; it was defining what card management should even mean for Sri Lankan users, then building something that could scale on a platform already processing billions of rupees in transactions.</p>
+    </section>
+
+    <!-- ── 01 PLATFORM CONTEXT ── -->
+    <section class="wrap cs-section" id="cs-01">
+      <p class="cs-section-label cs-label--blue" data-reveal style="--delay:0s">01 &mdash; Platform context</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">What we were building on top of</h2>
+      <p class="cs-body-text" data-reveal style="--delay:0.14s">Before a single wireframe was drawn, I needed the team to understand the weight of the platform we were designing for. Genie wasn&rsquo;t a startup experiment &mdash; it was already the dominant digital payments network in Sri Lanka, and the stakes for getting this right were high.</p>
+
+      <!-- Stat grid -->
+      <div class="genie-stat-grid" data-reveal style="--delay:0.1s">
+        <div class="genie-stat-card">
+          <p class="genie-stat-num">Rs. 10B+</p>
+          <p class="genie-stat-desc">in transactions processed by early 2021 &mdash; the largest volume on the Mastercard Payment Gateway Platform in Sri Lanka</p>
+        </div>
+        <div class="genie-stat-card">
+          <p class="genie-stat-num">400,000+</p>
+          <p class="genie-stat-desc">downloads at milestone. Any friction we introduced would affect hundreds of thousands of active users immediately</p>
+        </div>
+        <div class="genie-stat-card">
+          <p class="genie-stat-num">90+</p>
+          <p class="genie-stat-desc">billers supported across utilities, leasing, insurance, and mobile payments &mdash; the breadth users expected us to match in card management</p>
+        </div>
+        <div class="genie-stat-card">
+          <p class="genie-stat-num">PCI-DSS</p>
+          <p class="genie-stat-desc">Sri Lanka&rsquo;s first certified fintech app, with MBSS compliance and the Personal Data Protection Act No.&nbsp;9 of 2022 setting our security floor</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── AWARDS BAND ── -->
+    <div class="genie-awards-band">
+      <div class="wrap genie-awards-inner" data-reveal style="--delay:0.05s">
+        <div class="genie-award">
+          <img src="images/genie-award-slasscom-a.png" alt="SLASSCOM" class="genie-award-logo genie-award-logo--slasscom">
+          <p class="genie-award-label">Best Startup Product &mdash; 2019</p>
+        </div>
+        <div class="genie-award">
+          <img src="images/genie-award-slasscom-b.png" alt="SLASSCOM" class="genie-award-logo genie-award-logo--slasscom">
+          <p class="genie-award-label">Best Disruptor Product &mdash; 2019</p>
+        </div>
+        <div class="genie-award">
+          <img src="images/genie-award-lankapay-a.png" alt="LankaPay" class="genie-award-logo genie-award-logo--lankapay">
+          <p class="genie-award-label">Most Popular Electronic Payment &mdash; 2019</p>
+        </div>
+        <div class="genie-award">
+          <img src="images/genie-award-lankapay-b.png" alt="LankaPay" class="genie-award-logo genie-award-logo--lankapay">
+          <p class="genie-award-label">Best Mobile App for Retailer Payments &mdash; 2019</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visa tokenization quote -->
+    <div class="wrap cs-01-cont">
+      <div class="cs-quote-wrap" style="padding-top:64px">
+        <div class="cs-quote-block cs-quote-block--blue" data-reveal style="--delay:0s">
+          <div class="cs-quote-text">
+            <p class="cs-quote-open">&ldquo;</p>
+            <p>Genie had also just integrated Visa Card-on-File tokenization, making it the first Sri Lankan app to offer one-click-pay with Visa across partner merchants. Our card management feature needed to feel native to &mdash; and worthy of &mdash; that infrastructure.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 02 THE PROBLEM ── -->
+    <section class="wrap cs-section" id="cs-02">
+      <p class="cs-section-label cs-label--blue" data-reveal style="--delay:0s">02 &mdash; The problem</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">A security gap disguised as a minor inconvenience</h2>
+      <p class="cs-body-text" data-reveal style="--delay:0.14s">Despite Genie&rsquo;s scale, Sri Lankan users had no in-app way to manage their debit cards. Freezing a lost card, requesting a replacement, viewing card details, or setting spending limits all required a phone call &mdash; often a 30+ minute wait. This friction wasn&rsquo;t just annoying. In a fraud event, it was dangerous.</p>
+      <p class="cs-body-text" data-reveal style="--delay:0.18s">Competitive research confirmed the problem ran industry-wide: local bank apps only offered basic block/unblock toggles. FriMi was the outlier, supporting virtual cards and card detail views &mdash; but even they hadn&rsquo;t tackled spending controls, multi-account handling, or linked platform management.</p>
+
+      <!-- HMW block -->
+      <div class="genie-hmw-block" data-reveal style="--delay:0.05s">
+        <p class="genie-hmw-eyebrow">HOW MIGHT WE</p>
+        <p class="genie-hmw-text">Design a leading fintech card management experience in Sri Lanka, ensuring robust security, catering to diverse user preferences, and cementing Genie&rsquo;s market leadership?</p>
+      </div>
+    </section>
+
+    <!-- ── 03 EMPATHIZE & DEFINE ── -->
+    <section class="wrap cs-section" id="cs-03">
+      <p class="cs-section-label cs-label--blue" data-reveal style="--delay:0s">03 &mdash; Empathize &amp; Define</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">What the research actually told us</h2>
+      <p class="cs-body-text" data-reveal style="--delay:0.14s">We ran primary user research to understand the real pain points &mdash; not the assumed ones. Three findings shaped everything that followed.</p>
+
+      <!-- Research bars -->
+      <div class="genie-research-bars" data-reveal style="--delay:0.1s">
+        <div class="genie-bar-row">
+          <div class="genie-bar-top">
+            <p class="genie-bar-label">Wait on the phone too long for help</p>
+            <p class="genie-bar-pct" data-counter="75">0%</p>
+          </div>
+          <div class="genie-bar-track"><div class="genie-bar-fill" data-width="75" style="width:0%"></div></div>
+        </div>
+        <div class="genie-bar-row">
+          <div class="genie-bar-top">
+            <p class="genie-bar-label">Insufficient knowledge in emergencies</p>
+            <p class="genie-bar-pct" data-counter="36">0%</p>
+          </div>
+          <div class="genie-bar-track"><div class="genie-bar-fill" data-width="36" style="width:0%"></div></div>
+        </div>
+        <div class="genie-bar-row">
+          <div class="genie-bar-top">
+            <p class="genie-bar-label">Cannot identify suspicious transactions</p>
+            <p class="genie-bar-pct" data-counter="28">0%</p>
+          </div>
+          <div class="genie-bar-track"><div class="genie-bar-fill" data-width="28" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <p class="cs-body-text" data-reveal style="--delay:0.1s; margin-top:32px">The 75% figure wasn&rsquo;t surprising &mdash; it was validating. It told us that the problem wasn&rsquo;t niche. It confirmed we should design card freeze and replacement flows first, and make them fast. The 36% emergency-knowledge stat was more interesting: users didn&rsquo;t just want to do things, they wanted to understand what was happening to their money. That shaped how we wrote UI copy and structured the suspicious activity alert flow.</p>
+
+      <!-- 4 personas -->
+      <div class="genie-persona-grid" data-reveal style="--delay:0.05s">
+        <div class="genie-persona-card">
+          <img src="images/genie-persona-1.png" alt="" class="genie-persona-img">
+          <div class="genie-persona-body">
+            <p class="genie-persona-name">Individual consumer</p>
+            <p class="genie-persona-desc">Wants quick freeze/unfreeze and instant fraud alerts. Doesn&rsquo;t want to call the bank. Primary target for V1.</p>
+          </div>
+        </div>
+        <div class="genie-persona-card">
+          <img src="images/genie-persona-2.png" alt="" class="genie-persona-img">
+          <div class="genie-persona-body">
+            <p class="genie-persona-name">Frequent traveler</p>
+            <p class="genie-persona-desc">Needs international currency toggles, foreign transaction limits, and linked platform visibility across countries.</p>
+          </div>
+        </div>
+        <div class="genie-persona-card">
+          <img src="images/genie-persona-3.png" alt="" class="genie-persona-img">
+          <div class="genie-persona-body">
+            <p class="genie-persona-name">Tech-savvy user</p>
+            <p class="genie-persona-desc">Wants granular control &mdash; category-level limits, linked platform management, contactless toggle. Expects parity with global apps.</p>
+          </div>
+        </div>
+        <div class="genie-persona-card">
+          <img src="images/genie-persona-4.png" alt="" class="genie-persona-img">
+          <div class="genie-persona-body">
+            <p class="genie-persona-name">Security-conscious user</p>
+            <p class="genie-persona-desc">Primary concern is fraud visibility and real-time alerts. Needs trust signals, not just features. Also a primary target for V1.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DESIGN PROCESS BAND ── -->
+    <div class="genie-process-band">
+      <div class="wrap genie-process-inner">
+
+        <!-- 01 Empathize -->
+        <div class="genie-process-step">
+          <svg class="gp-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle class="gp-ring gp-ring-1" cx="22" cy="22" r="10" stroke="#3b82f6" stroke-width="1.5"/>
+            <circle class="gp-ring gp-ring-2" cx="22" cy="22" r="16" stroke="#3b82f6" stroke-width="1"/>
+            <path class="gp-heart" d="M22 29c0 0-9-5.5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-9 11-9 11z" fill="#3b82f6"/>
+          </svg>
+          <p class="genie-process-label">Empathize</p>
+        </div>
+
+        <!-- 02 Define -->
+        <div class="genie-process-step">
+          <svg class="gp-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g class="gp-search">
+              <circle cx="19" cy="19" r="9" stroke="#3b82f6" stroke-width="2"/>
+              <line x1="25.4" y1="25.4" x2="33" y2="33" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="19" cy="19" r="4" fill="#3b82f6" opacity="0.3"/>
+            </g>
+          </svg>
+          <p class="genie-process-label">Define</p>
+        </div>
+
+        <!-- 03 Ideate -->
+        <div class="genie-process-step">
+          <svg class="gp-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line class="gp-ray" x1="22" y1="5" x2="22" y2="2" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+            <line class="gp-ray" x1="33" y1="10" x2="35" y2="8" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+            <line class="gp-ray" x1="11" y1="10" x2="9" y2="8" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+            <line class="gp-ray" x1="38" y1="20" x2="41" y2="20" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+            <line class="gp-ray" x1="6" y1="20" x2="3" y2="20" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+            <path class="gp-bulb-fill" d="M22 10c-5.523 0-10 4.477-10 10 0 3.59 1.9 6.738 4.75 8.5L17 32h10l.25-3.5A10 10 0 0 0 32 20c0-5.523-4.477-10-10-10z" fill="#3b82f6" opacity="0.2"/>
+            <path d="M22 10c-5.523 0-10 4.477-10 10 0 3.59 1.9 6.738 4.75 8.5L17 32h10l.25-3.5A10 10 0 0 0 32 20c0-5.523-4.477-10-10-10z" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="17.5" y1="35" x2="26.5" y2="35" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+            <line x1="19.5" y1="38" x2="24.5" y2="38" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <p class="genie-process-label">Ideate</p>
+        </div>
+
+        <!-- 04 Prototype -->
+        <div class="genie-process-step">
+          <svg class="gp-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="12" y="2" width="20" height="36" rx="4" stroke="#3b82f6" stroke-width="2"/>
+            <line x1="12" y1="8" x2="32" y2="8" stroke="#3b82f6" stroke-width="1.5"/>
+            <line x1="12" y1="34" x2="32" y2="34" stroke="#3b82f6" stroke-width="1.5"/>
+            <circle cx="22" cy="5" r="1.5" fill="#3b82f6" opacity="0.5"/>
+            <rect class="gp-proto-a" x="15" y="12" width="14" height="7" rx="2" fill="#3b82f6" opacity="0"/>
+            <rect class="gp-proto-b" x="15" y="22" width="6" height="5" rx="1.5" fill="#3b82f6" opacity="0"/>
+            <rect class="gp-proto-c" x="23" y="22" width="6" height="5" rx="1.5" fill="#3b82f6" opacity="0"/>
+            <rect class="gp-proto-d" x="15" y="30" width="14" height="2.5" rx="1.25" fill="#3b82f6" opacity="0"/>
+          </svg>
+          <p class="genie-process-label">Prototype</p>
+        </div>
+
+        <!-- 05 Test -->
+        <div class="genie-process-step">
+          <svg class="gp-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle class="gp-test-circle" cx="22" cy="22" r="14" stroke="#3b82f6" stroke-width="2"/>
+            <polyline class="gp-test-check" points="14,22 19,27 30,16" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <p class="genie-process-label">Test</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── 04 MY ROLE ── -->
+    <section class="wrap cs-section" id="cs-04">
+      <p class="cs-section-label cs-label--blue" data-reveal style="--delay:0s">04 &mdash; My role as UX Lead</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">How I ran this project</h2>
+      <p class="cs-body-text" data-reveal style="--delay:0.14s">I owned the full design process &mdash; not just the screens. That meant framing the research brief, facilitating brainstorming workshops that surfaced the top 10 features to build, managing stakeholder alignment with engineering and compliance, and making the call on what went into V1 versus the backlog.</p>
+      <p class="cs-body-text" data-reveal style="--delay:0.18s">Every feature was evaluated against two axes: does it reduce a real user pain point, and does it reduce operational cost for the business (support calls, fraud resolution time)? Features that scored on both were prioritised. Features that scored on only one went to a later phase.</p>
+      <p class="cs-body-text" data-reveal style="--delay:0.22s">The design stack was Figma for UI and FigJam for collaborative workshops. I ran in-person brainstorming sessions with the team &mdash; sticky notes on walls, card sorting, feature prioritisation exercises &mdash; to move from insight to concept quickly. The goal was to keep user voices in the room at every stage, even when timelines pushed back.</p>
+
+      <!-- Process method photos -->
+      <div class="genie-method-grid" data-reveal style="--delay:0.1s">
+        <div class="genie-method-card">
+          <img src="images/genie-method-1.png" alt="Research and brief session" class="genie-method-img">
+        </div>
+        <div class="genie-method-card">
+          <img src="images/genie-method-2.png" alt="Workshops and ideation session" class="genie-method-img">
+        </div>
+        <div class="genie-method-card">
+          <img src="images/genie-method-3.png" alt="Stakeholder alignment meeting" class="genie-method-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 05 DESIGN DECISIONS ── -->
+    <section class="wrap cs-section" id="cs-05">
+      <p class="cs-section-label cs-label--blue" data-reveal style="--delay:0s">05 &mdash; Design decisions</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">The features we built and why</h2>
+
+      <!-- Feature 1: Card management -->
+      <div class="genie-feature-block genie-feature-block--purple" data-reveal style="--delay:0s">
+        <div class="genie-feature-header">
+          <p class="genie-feature-quote">&ldquo; Card management</p>
+          <p class="genie-feature-desc">Freeze/unfreeze with a single toggle. Card replacement flow for lost, stolen, or damaged &mdash; with a 7-day delivery confirmation and automatic info transfer to the new card.</p>
+        </div>
+        <img src="images/genie-card-manage.png" alt="Card management screens &mdash; freeze toggle, replacement flow" class="genie-feature-img js-lightbox" data-caption="Card management: freeze/unfreeze toggle and card replacement flow with 7-day delivery confirmation" />
+      </div>
+
+      <!-- Feature 2: Security & fraud alerts -->
+      <div class="genie-feature-block genie-feature-block--green" data-reveal style="--delay:0s">
+        <div class="genie-feature-header">
+          <p class="genie-feature-quote">&ldquo; Security &amp; fraud alerts</p>
+          <p class="genie-feature-desc">Real-time push notifications with map-based merchant location context. Users flag unrecognized transactions in two taps &mdash; no call center needed.</p>
+        </div>
+        <img src="images/genie-security.png" alt="Security and fraud alert screens" class="genie-feature-img js-lightbox" data-caption="Security & fraud alerts: real-time push notifications with map-based merchant context and two-tap flag flow" />
+      </div>
+
+      <!-- Feature 3: Spending limits -->
+      <div class="genie-feature-block genie-feature-block--red" data-reveal style="--delay:0s">
+        <div class="genie-feature-header">
+          <p class="genie-feature-quote">&ldquo; Spending limits &amp; payments</p>
+          <p class="genie-feature-desc">Category-level limits (ATM, dining, groceries) with slider controls. Contactless toggle. International currency support across 7+ currencies for the traveler segment.</p>
+        </div>
+        <img src="images/genie-spending.png" alt="Spending limits and payment control screens" class="genie-feature-img js-lightbox" data-caption="Spending limits: category-level sliders, contactless toggle, and international currency support" />
+      </div>
+
+      <!-- Feature 4: Card-linked platforms -->
+      <div class="genie-feature-block genie-feature-block--amber" data-reveal style="--delay:0s">
+        <div class="genie-feature-header">
+          <p class="genie-feature-quote">&ldquo; Card-linked platforms</p>
+          <p class="genie-feature-desc">Full visibility into which platforms (Steam, LinkedIn, Spotify) have the card saved. Users can block individual platforms &mdash; directly addressing the security-conscious user&rsquo;s core need.</p>
+        </div>
+        <img src="images/genie-card-linked.png" alt="Card-linked platform management screens" class="genie-feature-img js-lightbox" data-caption="Card-linked platforms: see and block where your card is saved — Steam, LinkedIn, Spotify, and more" />
+      </div>
+    </section>
+
+    <!-- ── 06 HARDEST DESIGN CHALLENGE ── -->
+    <section class="wrap cs-section" id="cs-06">
+      <p class="cs-section-label cs-label--blue" data-reveal style="--delay:0s">06 &mdash; The hardest design challenge</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">Multiple accounts, one card &mdash; and a question nobody had answered yet</h2>
+      <p class="cs-body-text" data-reveal style="--delay:0.14s">Prototype testing surfaced something we hadn&rsquo;t fully scoped: users with multiple savings accounts linked to a single debit card. The question was whether to show separate cards per account, or one card with account-switching built in.</p>
+
+      <div class="cs-quote-block cs-quote-block--blue" data-reveal style="--delay:0.08s">
+        <div class="cs-quote-text">
+          <p class="cs-quote-open">&ldquo;</p>
+          <p>Separate cards would feel cleaner but created cognitive overhead &mdash; users would have to remember which card belonged to which account. One card with a switching overlay kept the mental model simple: one physical card, one place to manage it, with account selection happening at transaction time.</p>
+        </div>
+      </div>
+
+      <div class="genie-feature-block" data-reveal style="--delay:0.1s; margin-top:40px">
+        <div class="genie-feature-header">
+          <p class="genie-feature-quote">&ldquo; The overlay approach</p>
+          <p class="genie-feature-desc">A bottom sheet appears when a user initiates a transaction, letting them choose the source account without leaving the card view. Design principle: one mental model, not one screen per object. The card is the anchor &mdash; accounts are attributes of it.</p>
+        </div>
+        <img src="images/genie-multi-account.png" alt="Multiple accounts overlay design" class="genie-feature-img js-lightbox" data-caption="Multi-account overlay: one card, bottom-sheet account selector at transaction time" />
+      </div>
+
+      <p class="cs-body-text cs-body-text--spaced" data-reveal style="--delay:0.1s">This solution drove a metric the product team hadn&rsquo;t anticipated this feature would move: a significant uplift in new savings account creation. Because users could finally see and manage multiple accounts without friction, opening another became a natural next step.</p>
+    </section>
+
+    <!-- ── 07 CONSTRAINTS & TRADEOFFS ── -->
+    <section class="wrap cs-section" id="cs-07">
+      <p class="cs-section-label cs-label--blue" data-reveal style="--delay:0s">07 &mdash; Constraints &amp; tradeoffs</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">What made this genuinely difficult</h2>
+
+      <div class="cs-takeaways">
+        <div class="cs-takeaway" data-reveal style="--delay:0s">
+          <div class="cs-takeaway-bar cs-takeaway-bar--blue"></div>
+          <p><span class="cs-mono-medium">PCI-DSS &amp; Central Bank compliance.</span> Every interaction that exposed card data had to be approved against security standards. Card detail screens required specific masking logic, time-limited exposure, and biometric re-authentication. These weren&rsquo;t design preferences &mdash; they were requirements that shaped the interaction model.</p>
+        </div>
+        <div class="cs-takeaway" data-reveal style="--delay:0.08s">
+          <div class="cs-takeaway-bar cs-takeaway-bar--blue"></div>
+          <p><span class="cs-mono-medium">User adoption of unfamiliar features.</span> NFC, virtual cards, and tokenization were new concepts for most users. We designed progressive disclosure flows and in-context education &mdash; not modal popups &mdash; to introduce these features without overwhelming first-time users.</p>
+        </div>
+        <div class="cs-takeaway" data-reveal style="--delay:0.16s">
+          <div class="cs-takeaway-bar cs-takeaway-bar--blue"></div>
+          <p><span class="cs-mono-medium">Scale-induced quality bar.</span> With 400,000+ users already on the platform, we couldn&rsquo;t ship an MVP and iterate quietly. Any bug in a card freeze flow at that scale had real financial and trust consequences. Testing coverage was non-negotiable.</p>
+        </div>
+        <div class="cs-takeaway" data-reveal style="--delay:0.24s">
+          <div class="cs-takeaway-bar cs-takeaway-bar--blue"></div>
+          <p><span class="cs-mono-medium">Mandatory update UX.</span> Genie&rsquo;s forced-update model created a real user pain point: users couldn&rsquo;t complete urgent card actions if an update was pending. We advocated for graceful degradation handling in high-urgency flows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 08 IMPACT ── -->
+    <section class="wrap cs-section" id="cs-08">
+      <p class="cs-section-label cs-label--blue" data-reveal style="--delay:0s">08 &mdash; Impact</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">What changed after launch</h2>
+
+      <div class="genie-impact-grid" data-reveal style="--delay:0.05s">
+        <div class="genie-impact-card genie-impact-card--indigo">
+          <div class="genie-impact-top">
+            <p class="genie-impact-word">Significant</p>
+            <svg class="genie-impact-arrow genie-impact-arrow--down" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 6V42M24 42L12 30M24 42L36 30" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="genie-impact-desc">reduction in card-related support calls &mdash; users now self-serve what previously required a phone call</p>
+        </div>
+        <div class="genie-impact-card genie-impact-card--green">
+          <div class="genie-impact-top">
+            <p class="genie-impact-word">Notable</p>
+            <svg class="genie-impact-arrow genie-impact-arrow--up" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 42V6M24 6L12 18M24 6L36 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="genie-impact-desc">uplift in new savings account creation &mdash; an unplanned outcome of the multi-account design decision</p>
+        </div>
+        <div class="genie-impact-card genie-impact-card--red">
+          <div class="genie-impact-top">
+            <p class="genie-impact-word">High</p>
+            <svg class="genie-impact-arrow genie-impact-arrow--up" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 42V6M24 6L12 18M24 6L36 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="genie-impact-desc">user satisfaction with card features &mdash; security-conscious users specifically cited fraud alerts as a trust builder</p>
+        </div>
+      </div>
+
+      <p class="cs-body-text" data-reveal style="--delay:0.1s; margin-top:40px">The design system and interaction patterns built for this feature were later adopted across other Genie modules, extending the ROI of this project beyond its original scope. The card management work also fed into Genie&rsquo;s evolution toward becoming a full financial super app &mdash; adding savings, fixed deposits, loans, and investment products on the same design foundation.</p>
+    </section>
+
+    <!-- ── 09 FUTURE OPPORTUNITIES ── -->
+    <section class="wrap cs-section" id="cs-09">
+      <p class="cs-section-label cs-label--blue" data-reveal style="--delay:0s">09 &mdash; Future opportunities</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">Where this could go next</h2>
+
+      <div class="genie-persona-grid" data-reveal style="--delay:0.05s">
+        <div class="genie-persona-card">
+          <img src="images/genie-future-1.png" alt="" class="genie-persona-img">
+          <div class="genie-persona-body">
+            <p class="genie-persona-name">Virtual card infrastructure</p>
+            <p class="genie-persona-desc">Genie&rsquo;s tokenization backend supports secure virtual cards for online-only spending, minimizing exposure of physical card details.</p>
+          </div>
+        </div>
+        <div class="genie-persona-card">
+          <img src="images/genie-future-2.png" alt="" class="genie-persona-img">
+          <div class="genie-persona-body">
+            <p class="genie-persona-name">AI-powered spend insights</p>
+            <p class="genie-persona-desc">Genie Assistance can use card transaction data to deliver proactive spending insights and smarter financial behaviour coaching.</p>
+          </div>
+        </div>
+        <div class="genie-persona-card">
+          <img src="images/genie-future-3.png" alt="" class="genie-persona-img">
+          <div class="genie-persona-body">
+            <p class="genie-persona-name">Business card parity</p>
+            <p class="genie-persona-desc">The consumer card management patterns can be extended into Genie Business to support smarter MSME-focused business card controls.</p>
+          </div>
+        </div>
+        <div class="genie-persona-card">
+          <img src="images/genie-future-4.png" alt="" class="genie-persona-img">
+          <div class="genie-persona-body">
+            <p class="genie-persona-name">Traveler mode</p>
+            <p class="genie-persona-desc">A one-tap Travel Mode could instantly enable international payments, adjust ATM limits, and surface foreign currency support for travelers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 10 REFLECTIONS ── -->
+    <section class="wrap cs-section" id="cs-10">
+      <p class="cs-section-label cs-label--blue" data-reveal style="--delay:0s">10 &mdash; Reflections</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">What I learned leading this</h2>
+
+      <div class="cs-takeaways">
+        <div class="cs-takeaway" data-reveal style="--delay:0s">
+          <div class="cs-takeaway-bar cs-takeaway-bar--blue"></div>
+          <p><span class="cs-mono-medium">Users earlier, always.</span> The multi-account edge case only surfaced in prototype testing. Bringing users into ideation &mdash; not just validation &mdash; would have found it in week two, not week eight.</p>
+        </div>
+        <div class="cs-takeaway" data-reveal style="--delay:0.08s">
+          <div class="cs-takeaway-bar cs-takeaway-bar--blue"></div>
+          <p><span class="cs-mono-medium">Compliance as a design partner.</span> Treating PCI-DSS requirements as constraints to work around wasted time. Treating the compliance team as a co-designer &mdash; who shared the goal of user trust &mdash; unlocked better solutions faster.</p>
+        </div>
+        <div class="cs-takeaway" data-reveal style="--delay:0.16s">
+          <div class="cs-takeaway-bar cs-takeaway-bar--blue"></div>
+          <p><span class="cs-mono-medium">Metrics you don&rsquo;t expect.</span> The savings account uplift wasn&rsquo;t in our success criteria. Now I always ask: what behaviour might this design accidentally change? That question has improved every project since.</p>
+        </div>
+      </div>
+
+      <p class="cs-body-text" data-reveal style="--delay:0.1s; margin-top:40px">If I ran this project again, I&rsquo;d build a lightweight post-launch feedback loop into the feature itself &mdash; a passive signal that tells the design team whether users are finding what they need without a support ticket. At Genie&rsquo;s scale, even a 1% improvement in task completion is tens of thousands of better experiences.</p>
+
+      <!-- CTA buttons -->
+      <div class="genie-cta-row" data-reveal style="--delay:0.1s">
+        <a href="https://play.google.com/store/apps/details?id=lk.tc.finpal" target="_blank" rel="noopener noreferrer" class="btn genie-cta-btn genie-cta-btn--android">
+          <img src="images/genie-icon-android.svg" alt="" width="24" height="24" aria-hidden="true" style="flex-shrink:0">
+          Download Android App
+        </a>
+        <a href="https://apps.apple.com/lk/app/genie/id1475091324" target="_blank" rel="noopener noreferrer" class="btn genie-cta-btn genie-cta-btn--ios">
+          <img src="images/genie-icon-apple.svg" alt="" width="24" height="24" aria-hidden="true" style="flex-shrink:0">
+          Download iOS App
+        </a>
+        <a href="https://www.behance.net/gallery/156134537/Debit-Card-Management-App" target="_blank" rel="noopener noreferrer" class="btn genie-cta-btn genie-cta-btn--behance">
+          <img src="images/genie-icon-behance.svg" alt="" width="24" height="24" aria-hidden="true" style="flex-shrink:0">
+          Expanded case study
+        </a>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+      <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll to top">
+        <img src="images/scroll-up.svg" alt="" width="100" height="100" />
+      </button>
+      <div class="wrap footer-body">
+        <div class="footer-left">
+          <h2 class="footer-heading">Let&rsquo;s build something <span class="magenta">meaningful</span></h2>
+          <p class="footer-sub">Open to opportunities, collaborations, and conversations around building impactful products</p>
+          <div class="footer-cta">
+            <a href="/Sidath_Heenatigala_Resume.pdf" download="Sidath_Heenatigala_Resume.pdf" class="btn btn--blue">Download Resume</a>
+            <div class="mail-picker" id="cs-mail-picker">
+              <button class="btn btn--pink" id="cs-mail-picker-trigger" aria-haspopup="true" aria-expanded="false" type="button">Let&rsquo;s talk</button>
+              <div class="mail-picker__menu" id="cs-mail-picker-menu" role="menu">
+                <a class="mail-picker__item" href="https://mail.google.com/mail/?view=cm&fs=1&to=sidathdesigns@gmail.com&su=Let%27s%20work%20together&body=Hi%20Sidath%2C" target="_blank" rel="noopener noreferrer" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z" fill="#fff" fill-opacity=".08"/><path d="M22 6L12 13 2 6" stroke="#EA4335" stroke-width="1.8" stroke-linecap="round"/><path d="M2 6l10 7 10-7" stroke="#EA4335" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  Gmail
+                </a>
+                <a class="mail-picker__item" href="https://outlook.office.com/mail/deeplink/compose?to=sidathdesigns@gmail.com&subject=Let%27s%20work%20together&body=Hi%20Sidath%2C" target="_blank" rel="noopener noreferrer" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" fill="#0078D4" fill-opacity=".15"/><path d="M2 8h20M8 4v16" stroke="#0078D4" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  Outlook
+                </a>
+                <a class="mail-picker__item" href="https://compose.mail.yahoo.com/?to=sidathdesigns@gmail.com&subject=Let%27s%20work%20together&body=Hi%20Sidath%2C" target="_blank" rel="noopener noreferrer" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M3 5l6 8v6h6v-6l6-8H3z" fill="#6001D2" fill-opacity=".2" stroke="#6001D2" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                  Yahoo Mail
+                </a>
+                <div class="mail-picker__divider"></div>
+                <a class="mail-picker__item mail-picker__item--muted" href="mailto:sidathdesigns@gmail.com?subject=Let%27s%20work%20together&body=Hi%20Sidath%2C" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/><path d="M2 9l10 6 10-6" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  Default Mail App
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/in/sidath-heenatigala/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="images/icon-linkedin.svg" alt="LinkedIn" /></a>
+          <a href="https://www.behance.net/sidath_Heenatigala" target="_blank" rel="noopener noreferrer" aria-label="Behance"><img src="images/icon-behance.svg" alt="Behance" /></a>
+          <a href="https://dribbble.com/sidath" target="_blank" rel="noopener noreferrer" aria-label="Dribbble"><img src="images/icon-dribbble.svg" alt="Dribbble" /></a>
+          <a href="https://www.tiktok.com/@siddiwithstrings" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="images/icon-tiktok.svg" alt="TikTok" /></a>
+          <a href="https://www.youtube.com/@SidathHeenatigala" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/icon-youtube.svg" alt="YouTube" /></a>
+          <a href="https://music.apple.com/us/artist/sidath-heenatigala/1533016012" target="_blank" rel="noopener noreferrer" aria-label="Apple Music"><img src="images/icon-apple-music.svg" alt="Apple Music" /></a>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /.cs-main -->
+
+  <!-- ── COPYRIGHT BAR ── -->
+  <div class="footer-copy-bar">
+    <div class="wrap footer-copy-bar__inner">
+      <p class="footer-copy">&copy; 2026 | Designed &amp; Developed by Sidath Heenatigala. | All rights reserved</p>
+    </div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── CLOSE BUTTON ── */
+  document.getElementById('cs-close').addEventListener('click', function () {
+    document.body.style.transition = 'opacity 0.35s ease';
+    document.body.style.opacity = '0';
+    setTimeout(function () { window.location.href = '/'; }, 340);
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) { document.body.style.opacity = ''; document.body.style.transition = ''; }
+  });
+
+  /* ── HAMBURGER MENU ── */
+  var menuEl       = document.getElementById('cs-menu');
+  var menuBackdrop = document.getElementById('cs-menu-backdrop');
+  var menuSpacer   = document.getElementById('cs-menu-spacer');
+  var menuTrigger  = document.getElementById('cs-menu-trigger');
+  var menuClose    = document.getElementById('cs-nav-menu-close');
+  var navEl        = document.getElementById('cs-nav');
+  var prevFocus    = null;
+  var savedScrollY = 0;
+  var menuScrollLockTimer = null;
+  function _menuNoScroll(e) { e.preventDefault(); }
+  function openMenu() {
+    savedScrollY = window.scrollY;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    navEl.classList.add('cs-nav--menu-open');
+    menuEl.classList.add('cs-menu--open');
+    menuSpacer.classList.add('cs-menu-spacer--open');
+    menuBackdrop.classList.add('cs-menu-backdrop--open');
+    menuEl.setAttribute('aria-hidden', 'false');
+    menuTrigger.setAttribute('aria-expanded', 'true');
+    menuScrollLockTimer = setTimeout(function () {
+      document.addEventListener('wheel',     _menuNoScroll, { passive: false });
+      document.addEventListener('touchmove', _menuNoScroll, { passive: false });
+    }, 480);
+    prevFocus = document.activeElement;
+    setTimeout(function () { menuClose.focus({ preventScroll: true }); }, 50);
+    document.addEventListener('keydown', menuKeydown);
+  }
+  function closeMenu() {
+    clearTimeout(menuScrollLockTimer);
+    document.removeEventListener('wheel',     _menuNoScroll);
+    document.removeEventListener('touchmove', _menuNoScroll);
+    navEl.classList.remove('cs-nav--menu-open');
+    menuEl.classList.remove('cs-menu--open');
+    menuSpacer.classList.remove('cs-menu-spacer--open');
+    menuBackdrop.classList.remove('cs-menu-backdrop--open');
+    menuEl.setAttribute('aria-hidden', 'true');
+    menuTrigger.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('keydown', menuKeydown);
+    if (prevFocus) prevFocus.focus({ preventScroll: true });
+    setTimeout(function () { window.scrollTo({ top: savedScrollY, behavior: 'instant' }); }, 460);
+  }
+  function menuKeydown(e) {
+    if (e.key === 'Escape') { closeMenu(); return; }
+    if (e.key !== 'Tab') return;
+    var focusable = [menuClose].concat(Array.from(menuEl.querySelectorAll('a[href]:not(.cs-menu-product--soon)')));
+    var first = focusable[0]; var last = focusable[focusable.length - 1];
+    if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
+    else            { if (document.activeElement === last)  { e.preventDefault(); first.focus(); } }
+  }
+  /* Social picker popup — replaces full overlay on hamburger click */
+  (function () {
+    var picker     = document.getElementById('cs-social-picker');
+    var pickerMenu = document.getElementById('cs-social-picker-menu');
+    function openPicker()  { pickerMenu.classList.add('is-open'); picker.classList.add('is-open'); menuTrigger.setAttribute('aria-expanded', 'true');  }
+    function closePicker() { pickerMenu.classList.remove('is-open'); picker.classList.remove('is-open'); menuTrigger.setAttribute('aria-expanded', 'false'); }
+    menuTrigger.addEventListener('click', function (e) { e.stopPropagation(); pickerMenu.classList.contains('is-open') ? closePicker() : openPicker(); });
+    document.addEventListener('click', function (e) { if (!picker.contains(e.target)) closePicker(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePicker(); });
+    window.addEventListener('scroll', function () { closePicker(); }, { passive: true });
+  })();
+  /* menuTrigger.addEventListener('click', openMenu); — replaced by social picker above */
+  menuClose.addEventListener('click', closeMenu);
+  menuBackdrop.addEventListener('click', closeMenu);
+
+  /* ── SCROLL-TO-TOP ── */
+  document.getElementById('scroll-top-btn').addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ── NAV SHRINK ON SCROLL ── */
+  var navShrinkTimer = null;
+  var fallbackTimer  = null;
+  window.addEventListener('scroll', function () {
+    if (navShrinkTimer) return;
+    navShrinkTimer = requestAnimationFrame(function () {
+      navEl.classList.toggle('cs-nav--scrolled', window.scrollY > 10);
+      navShrinkTimer = null;
+    });
+  }, { passive: true });
+
+  /* ── MAIL PICKER ── */
+  (function () {
+    var trigger = document.getElementById('cs-mail-picker-trigger');
+    var menu    = document.getElementById('cs-mail-picker-menu');
+    var picker  = document.getElementById('cs-mail-picker');
+    function open()  { menu.classList.add('is-open');    trigger.setAttribute('aria-expanded', 'true');  }
+    function close() { menu.classList.remove('is-open'); trigger.setAttribute('aria-expanded', 'false'); }
+    function toggle() { menu.classList.contains('is-open') ? close() : open(); }
+    trigger.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+    document.addEventListener('click', function (e) { if (!picker.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+
+  /* ── LIGHTBOX ── */
+  (function () {
+    var lb      = document.getElementById('cs-lightbox');
+    var lbImg   = document.getElementById('cs-lightbox-img');
+    var lbCap   = document.getElementById('cs-lightbox-caption');
+    var lbClose = document.getElementById('cs-lightbox-close');
+    var lbBack  = document.getElementById('cs-lightbox-backdrop');
+    function openLb(src, alt, cap) {
+      lbImg.src = src; lbImg.alt = alt || '';
+      lbCap.textContent = cap || '';
+      lb.classList.add('cs-lightbox--open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      lbClose.focus();
+    }
+    function closeLb() {
+      lb.classList.remove('cs-lightbox--open');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.js-lightbox').forEach(function (img) {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', function () { openLb(img.src, img.alt, img.dataset.caption); });
+    });
+    lbClose.addEventListener('click', closeLb);
+    lbBack.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+  })();
+
+  /* ── AI SUMMARY ── */
+  (function () {
+    var fab     = document.getElementById('cs-summary-fab');
+    var modal   = document.getElementById('cs-summary-modal');
+    var close   = document.getElementById('cs-summary-close');
+    var backdrop= document.getElementById('cs-summary-backdrop');
+    function openSummary()  { modal.classList.add('cs-summary-modal--open');  modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+    function closeSummary() { modal.classList.remove('cs-summary-modal--open'); modal.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+    fab.addEventListener('click', openSummary);
+    close.addEventListener('click', closeSummary);
+    backdrop.addEventListener('click', closeSummary);
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSummary(); });
+  })();
+
+  /* ── RESEARCH BAR & COUNTER ANIMATION ── */
+  (function () {
+    var bars = document.querySelector('.genie-research-bars');
+    if (!bars) return;
+
+    function animateBars() {
+      bars.querySelectorAll('.genie-bar-fill[data-width]').forEach(function (fill) {
+        fill.style.width = fill.dataset.width + '%';
+      });
+      bars.querySelectorAll('.genie-bar-pct[data-counter]').forEach(function (pct) {
+        var target = parseInt(pct.dataset.counter, 10);
+        var duration = 1400;
+        var start = performance.now();
+        function tick(now) {
+          var t = Math.min((now - start) / duration, 1);
+          var ease = 1 - Math.pow(1 - t, 3);
+          pct.textContent = Math.round(ease * target) + '%';
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    if (!('IntersectionObserver' in window)) { animateBars(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        animateBars();
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.3 });
+    io.observe(bars);
+  })();
+
+  /* ── SCROLL REVEAL ── */
+  (function () {
+    var els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) { els.forEach(function(el){ el.classList.add('is-visible'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var delay = el.style.getPropertyValue('--delay') || '0s';
+        setTimeout(function () { el.classList.add('is-visible'); }, parseFloat(delay) * 1000);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+})();
+</script>
+</body>
+</html>

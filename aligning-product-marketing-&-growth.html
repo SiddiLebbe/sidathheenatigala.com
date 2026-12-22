@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aligning Product, Marketing & Growth &mdash; Sidath Heenatigala</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <meta name="theme-color" content="#252525" />
+  <meta name="color-scheme" content="light" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fustat:wght@200;300;400;500;600;700;800&family=Azeret+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="case-study.css" />
+</head>
+<body class="cs-body">
+
+  <!-- Ã¢â€â‚¬Ã¢â€â‚¬ HAMBURGER MENU BACKDROP Ã¢â€â‚¬Ã¢â€â‚¬ -->
+  <div class="cs-menu-backdrop" id="cs-menu-backdrop"></div>
+
+  <!-- Ã¢â€â‚¬Ã¢â€â‚¬ HAMBURGER MENU &mdash; fixed panel, always visible at top:100px Ã¢â€â‚¬Ã¢â€â‚¬ -->
+  <div class="cs-menu" id="cs-menu" role="dialog" aria-modal="true" aria-label="All products" aria-hidden="true">
+    <div class="cs-menu-products">
+      <a href="/seamless-debit-card-management" class="cs-menu-product" style="--product-color:#3d7eff; --row-i:0">
+        <span class="cs-menu-product-name">Seamless debit card management experience</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product" style="--product-color:#22c55e; --row-i:1">
+        <span class="cs-menu-product-name">Digital stock trading experience</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product" style="--product-color:#06b6d4; --row-i:2">
+        <span class="cs-menu-product-name">AI-driven onboarding assistant</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product cs-menu-product--soon" style="--product-color:#a855f7; --row-i:3">
+        <span class="cs-menu-product-name">AI-powered student assistant</span>
+        <span class="cs-menu-coming-soon">Coming soon</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product cs-menu-product--soon" style="--product-color:#f97316; --row-i:4">
+        <span class="cs-menu-product-name">Shared mobility for everyday travel</span>
+        <span class="cs-menu-coming-soon">Coming soon</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product cs-menu-product--soon" style="--product-color:#6366f1; --row-i:5">
+        <span class="cs-menu-product-name">Automated insurance estimate</span>
+        <span class="cs-menu-coming-soon">Coming soon</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product" style="--product-color:#ef4444; --row-i:6">
+        <span class="cs-menu-product-name">Temperature Monitoring System</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+      <a href="/" class="cs-menu-product cs-menu-product--soon" style="--product-color:#84cc16; --row-i:7">
+        <span class="cs-menu-product-name">Car Battery Health Monitoring System</span>
+        <span class="cs-menu-coming-soon">Coming soon</span>
+        <img src="images/cs-menu-arrow.svg" alt="" class="cs-menu-product-arrow" />
+      </a>
+    </div>
+  </div>
+
+  <!-- Ã¢â€â‚¬Ã¢â€â‚¬ LIGHTBOX Ã¢â€â‚¬Ã¢â€â‚¬ -->
+  <div class="cs-lightbox" id="cs-lightbox" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
+    <div class="cs-lightbox-backdrop" id="cs-lightbox-backdrop"></div>
+    <div class="cs-lightbox-stage">
+      <button class="cs-lightbox-close" id="cs-lightbox-close" aria-label="Close image">Ã¢Å“â€¢</button>
+      <img src="" alt="" class="cs-lightbox-img" id="cs-lightbox-img" />
+      <p class="cs-lightbox-caption" id="cs-lightbox-caption"></p>
+    </div>
+  </div>
+
+
+  <!-- â”€â”€ AI SUMMARY FLOATING BUTTON â”€â”€ -->
+  <button class="cs-summary-fab" id="cs-summary-fab" aria-label="Open AI summary">
+    <img src="images/ai-summary.svg" alt="" width="64" height="64">
+  </button>
+
+  <!-- â”€â”€ SUMMARY MODAL â”€â”€ -->
+  <div class="cs-summary-modal" id="cs-summary-modal" role="dialog" aria-modal="true" aria-label="AI Summary" aria-hidden="true">
+    <div class="cs-summary-backdrop" id="cs-summary-backdrop"></div>
+    <div class="cs-summary-panel">
+      <div class="cs-summary-header">
+        <div class="cs-summary-title">
+          <img src="images/ai-sparkle.svg" width="20" height="20" alt="" style="display:block;">
+          <span>AI Summary</span>
+        </div>
+        <button class="cs-summary-close" id="cs-summary-close" aria-label="Close summary">
+          <img src="images/cs-icon-close.svg" alt="" />
+          <span>close</span>
+        </button>
+      </div>
+      <div class="cs-summary-body">
+        <h2 class="cs-summary-case-title">Aligning Product, Marketing &amp; Growth</h2>
+        <p class="cs-summary-lead">A UX designer steps outside the brief to build a B2B go-to-market strategy from scratch &mdash; using the same systems thinking that drives good product work.</p>
+
+        <div class="cs-summary-section">
+          <h3>The challenge</h3>
+          <p>OREL IT &mdash; a tech company offering AI, Cloud, and Security services &mdash; needed a coherent growth strategy. Sidath stepped in alongside marketing specialist Kayen Akeel to build a 9-month go-to-market roadmap, with no marketing background and no template to follow.</p>
+        </div>
+
+        <div class="cs-summary-section">
+          <h3>The core insight</h3>
+          <p><em>You cannot effectively market what your organisation doesn&apos;t fully understand internally.</em> The entire strategy was built inside-out &mdash; internal clarity first, external campaigns second.</p>
+        </div>
+
+        <div class="cs-summary-section">
+          <h3>The framework</h3>
+          <ul>
+            <li>Internal survey to audit what employees actually know about OREL IT&apos;s offerings</li>
+            <li>Insight-driven service positioning &mdash; lead with what you can genuinely win</li>
+            <li>Resource alignment &mdash; only promote what can be delivered</li>
+            <li>Human enablement &mdash; align sales and marketing before campaigns launch</li>
+            <li>Go-to-market execution &mdash; campaigns built on the foundation above</li>
+            <li>Scale and authority &mdash; thought leadership and whitepapers as the pipeline matures</li>
+          </ul>
+        </div>
+
+        <div class="cs-summary-section">
+          <h3>Campaign strategy</h3>
+          <p>One master line &mdash; <em>&ldquo;Transform Your Business with Smarter Technology&rdquo;</em> &mdash; anchors three service voices across AI, Cloud, and Security. Four content pillars (Clarity in Complexity, Real Business Impact, Trust &amp; Partnership, Future-Ready Enterprises) structure every piece of content across the buyer journey.</p>
+        </div>
+
+        <div class="cs-summary-section">
+          <h3>9-month roadmap</h3>
+          <ul>
+            <li><strong>Months 1&ndash;3:</strong> Foundation and awareness &mdash; brand clarity before lead generation</li>
+            <li><strong>Months 3&ndash;9:</strong> Lead generation &mdash; LinkedIn, Meta, WhatsApp, Google campaigns</li>
+            <li><strong>Months 6&ndash;9:</strong> Scale and authority &mdash; case studies, whitepapers, CEO thought leadership</li>
+          </ul>
+        </div>
+
+        <div class="cs-summary-section">
+          <h3>Early results</h3>
+          <ul>
+            <li>First qualified lead generated through strategic understanding &mdash; before any paid campaign ran</li>
+            <li>Jira-based lead tracking workflow implemented and live with the sales team</li>
+            <li>Marketing and sales aligned as one integrated system from day one</li>
+          </ul>
+        </div>
+
+        <div class="cs-summary-section">
+          <h3>Key takeaway</h3>
+          <p>Systems thinking transfers across disciplines. The instinct to understand the full system before designing any part of it &mdash; the core of good UX &mdash; produced a stronger marketing strategy than starting with tactics would have.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ã¢â€â‚¬Ã¢â€â‚¬ MAIN CONTENT (wrapped for blur isolation) Ã¢â€â‚¬Ã¢â€â‚¬ -->
+  <div class="cs-main" id="cs-main">
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ NAV Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <nav class="nav cs-nav" id="cs-nav">
+      <div class="wrap nav-inner">
+        <button class="cs-close-btn" id="cs-close" aria-label="Close case study">
+          <img src="images/cs-icon-close.svg" alt="" class="cs-close-icon" />
+          <span class="cs-close-label">close</span>
+        </button>
+        <span class="cs-nav-menu-label">Product stories</span>
+        <div class="cs-social-picker social-picker" id="cs-social-picker">
+          <button class="cs-menu-trigger hero-menu-btn" id="cs-menu-trigger" aria-label="Follow me" aria-haspopup="true" aria-expanded="false">
+            <svg class="hero-menu-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="ham-line ham-line--top" d="M4 8H28" stroke="white" stroke-width="2.66667" stroke-linecap="round"/><path class="ham-line ham-line--mid" d="M4 16H28" stroke="white" stroke-width="2.66667" stroke-linecap="round"/><path class="ham-line ham-line--bot" d="M4 24H28" stroke="white" stroke-width="2.66667" stroke-linecap="round"/></svg>
+          </button>
+          <div class="social-picker__menu cs-stories-menu" id="cs-social-picker-menu" role="menu">
+            <p class="cs-stories-label">Product Stories</p>
+            <a class="cs-stories-item" href="/seamless-debit-card-management" role="menuitem"><span class="cs-stories-dot" style="background:#3d7eff"></span>Seamless debit card management experience</a>
+            <a class="cs-stories-item cs-stories-item--active" href="/aligning-product-marketing-&-growth" role="menuitem"><span class="cs-stories-dot" style="background:#22c55e"></span>Aligning product, marketing &amp; growth</a>
+          </div>
+        </div>
+        <button class="cs-nav-menu-close" id="cs-nav-menu-close" aria-label="Close menu">
+          <img src="images/cs-icon-close.svg" alt="" class="cs-menu-close-icon" />
+          <span class="cs-menu-close-text">close</span>
+        </button>
+      </div>
+
+    </nav>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ MENU SPACER &mdash; expands to push hero down when menu opens Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <div class="cs-menu-spacer" id="cs-menu-spacer"></div>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ HERO Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <div class="cs-hero">
+      <div class="wrap cs-hero-inner">
+        <div class="cs-hero-text">
+          <h1 class="cs-hero-title">
+            Aligning product<br>
+            <span class="cs-amber-dark">marketing &amp; growth</span>
+          </h1>
+          <div class="cs-hero-tag">A Go-to-Market Strategy Case Study</div>
+        </div>
+        <svg class="cs-hero-img" xmlns="http://www.w3.org/2000/svg" viewBox="0 36 480 360" aria-hidden="true">
+          <style>
+            @keyframes gs-wave1 { 0%,100%{transform:scale(1);opacity:.9} 50%{transform:scale(1.08);opacity:.65} }
+            @keyframes gs-wave2 { 0%,100%{transform:scale(1);opacity:.65} 50%{transform:scale(1.1);opacity:.4} }
+            @keyframes gs-wave3 { 0%,100%{transform:scale(1);opacity:.45} 50%{transform:scale(1.12);opacity:.25} }
+            @keyframes gs-eq { 0%,100%{transform:scaleY(.3)} 50%{transform:scaleY(1)} }
+            @keyframes gs-line { 0%{stroke-dashoffset:200} 60%{stroke-dashoffset:0} 80%{stroke-dashoffset:0} 100%{stroke-dashoffset:200} }
+            @keyframes gs-person { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+            .gs-w1 { transform-origin:274.4px 162px; animation:gs-wave1 2s ease-in-out infinite 0s }
+            .gs-w2 { transform-origin:274.4px 162px; animation:gs-wave2 2s ease-in-out infinite .3s }
+            .gs-w3 { transform-origin:274.4px 162px; animation:gs-wave3 2s ease-in-out infinite .6s }
+            .gs-eq1 { transform-box:fill-box; transform-origin:bottom center; animation:gs-eq 1.4s ease-in-out infinite 0s }
+            .gs-eq2 { transform-box:fill-box; transform-origin:bottom center; animation:gs-eq 1.4s ease-in-out infinite .12s }
+            .gs-eq3 { transform-box:fill-box; transform-origin:bottom center; animation:gs-eq 1.4s ease-in-out infinite .24s }
+            .gs-eq4 { transform-box:fill-box; transform-origin:bottom center; animation:gs-eq 1.4s ease-in-out infinite .36s }
+            .gs-eq5 { transform-box:fill-box; transform-origin:bottom center; animation:gs-eq 1.4s ease-in-out infinite .48s }
+            .gs-eq6 { transform-box:fill-box; transform-origin:bottom center; animation:gs-eq 1.4s ease-in-out infinite .60s }
+            .gs-trend { stroke-dasharray:200; animation:gs-line 4s ease-in-out infinite }
+            .gs-p1 { animation:gs-person 3s ease-in-out infinite 0s }
+            .gs-p2 { animation:gs-person 3s ease-in-out infinite .5s }
+            .gs-p3 { animation:gs-person 3s ease-in-out infinite 1s }
+          </style>
+          <!-- Megaphone body -->
+          <path d="M152.4,132 L262.4,87 L262.4,237 L152.4,192 Z" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" opacity=".95"/>
+          <rect x="110.4" y="132" width="42" height="60" rx="6" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" opacity=".9"/>
+          <!-- Sound waves -->
+          <path class="gs-w1" d="M274.4,122 Q300.4,162 274.4,202" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2" opacity=".9"/>
+          <path class="gs-w2" d="M288.4,100 Q330.4,162 288.4,224" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2" opacity=".65"/>
+          <path class="gs-w3" d="M302.4,78 Q360.4,162 302.4,246" fill="none" stroke="#fff" stroke-linecap="round" stroke-dasharray="4 3" stroke-width="1.5" opacity=".45"/>
+          <!-- Megaphone tail -->
+          <path d="M152.4,192 Q138.4,222 160.4,234 Q182.4,246 188.4,216" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          <!-- People icons -->
+          <g class="gs-p1"><circle cx="346.4" cy="64.8" r="6" fill="none" stroke="#fff" stroke-width="1.4" opacity=".9"/><path d="M338.4,80.8 Q346.4,86.8 354.4,80.8" fill="none" stroke="#fff" stroke-width="1.2" opacity=".9"/></g>
+          <g class="gs-p2"><circle cx="374.4" cy="64.8" r="6" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/><path d="M366.4,80.8 Q374.4,86.8 382.4,80.8" fill="none" stroke="#fff" stroke-width="1.2" opacity=".7"/></g>
+          <g class="gs-p3"><circle cx="402.4" cy="64.8" r="6" fill="none" stroke="#fff" stroke-width="1.4" opacity=".5"/><path d="M394.4,80.8 Q402.4,86.8 410.4,80.8" fill="none" stroke="#fff" stroke-width="1.2" opacity=".5"/></g>
+          <!-- Funnel -->
+          <path d="M319.4,86.8 L429.4,86.8 L396.4,146.8 L396.4,191.8 L352.4,191.8 L352.4,146.8 Z" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" opacity=".85"/>
+          <line x1="336.4" y1="108.8" x2="412.4" y2="108.8" stroke="#fff" stroke-width="1" opacity=".5"/>
+          <line x1="348.4" y1="128.8" x2="400.4" y2="128.8" stroke="#fff" stroke-width="1" opacity=".5"/>
+          <circle cx="374.4" cy="168.8" r="5" fill="#fff" opacity=".8"/>
+          <!-- Equalizer bars -->
+          <rect x="60" y="284.8" width="340" height="28" rx="6" fill="none" stroke="#fff" stroke-dasharray="4 3" stroke-width="1.2" opacity=".5"/>
+          <rect x="85"  y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".40" class="gs-eq1"/>
+          <rect x="105" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".44" class="gs-eq2"/>
+          <rect x="125" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".47" class="gs-eq3"/>
+          <rect x="145" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".50" class="gs-eq4"/>
+          <rect x="165" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".55" class="gs-eq5"/>
+          <rect x="185" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".58" class="gs-eq6"/>
+          <rect x="205" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".60" class="gs-eq1"/>
+          <rect x="225" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".64" class="gs-eq2"/>
+          <rect x="245" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".67" class="gs-eq3"/>
+          <rect x="265" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".70" class="gs-eq4"/>
+          <rect x="285" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".73" class="gs-eq5"/>
+          <rect x="305" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".76" class="gs-eq6"/>
+          <rect x="325" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".79" class="gs-eq1"/>
+          <rect x="345" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".82" class="gs-eq2"/>
+          <rect x="365" y="284.8" width="10" height="28" rx="2" fill="#fff" opacity=".85" class="gs-eq3"/>
+          <!-- Trend line -->
+          <polyline class="gs-trend" points="85,304.8 145,296.8 205,300.8 265,290.8 325,294.8 385,286.8" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ INTRO Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <section class="wrap cs-intro">
+      <p class="cs-intro-heading" data-reveal style="--delay:0.05s">Designing a structured marketing system by aligning product, teams, and execution for sustainable growth.</p>
+      <p class="cs-body-text" data-reveal style="--delay:0.15s">
+        A full marketing strategy for OREL IT &mdash; covering positioning, messaging, campaign structure, and a 9 month execution roadmap. Built outside my comfort zone, in close collaboration with <a href="https://www.linkedin.com/in/kayenakeel/" target="_blank" rel="noopener noreferrer" class="cs-magenta cs-inline-link">Kayen Akeel</a>.
+      </p>
+    </section>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ QUOTE 1 Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <section class="wrap cs-quote-wrap">
+      <div class="cs-quote-block" data-reveal style="--delay:0s">
+        <div class="cs-quote-text">
+          <p class="cs-quote-open">"</p>
+          <p>This was not in my job description. I'm a UX <em>guy</em> &mdash; I think in flows, wireframes, and user research. Marketing strategy lives in a different headspace entirely. But when my company needed direction, I stepped in and figured it out.</p>
+        </div>
+        <p class="cs-quote-attr">&mdash; The honest starting point of this project</p>
+      </div>
+    </section>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ 01 CONTEXT Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <section class="wrap cs-section" id="cs-01">
+      <p class="cs-section-label" data-reveal style="--delay:0s">01 - Context</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">The situation at OREL IT</h2>
+      <div class="cs-body-text" data-reveal style="--delay:0.14s">
+        <p>OREL IT offers enterprise technology services across AI, Cloud, and Cybersecurity &mdash; a capable team with strong technical depth. But the company lacked a structured approach to how it communicated those services to the market. There was no unified positioning, no messaging framework, and no sequenced plan for turning capabilities into leads.</p>
+        <p>Marketing was happening reactively &mdash; without strategic direction tying the pieces together. Something had to change before the company could scale its growth engine properly.</p>
+      </div>
+      <div class="cs-problem-grid">
+        <div class="cs-problem-card cs-card--chair" data-reveal style="--delay:0s">
+          <div class="cs-problem-icon">
+            <img src="images/icon-chair.svg" alt="" />
+          </div>
+          <h3 class="cs-problem-title">No unified positioning</h3>
+          <p class="cs-problem-body">Services existed but lacked a consistent story that could be taken to market with confidence and clarity</p>
+        </div>
+        <div class="cs-problem-card cs-card--megaphone" data-reveal style="--delay:0.08s">
+          <div class="cs-problem-icon">
+            <div class="cs-mega-part" style="inset:0.8% 7.06% 48.48% 42.22%"><img src="images/icon-megaphone-p1.svg" alt="" /></div>
+            <div class="cs-mega-part" style="inset:16.19% 22.45% 32.98% 26.85%"><img src="images/icon-megaphone-p2.svg" alt="" /></div>
+            <div class="cs-mega-part" style="inset:50.19% 56.32% 12.02% 5.89%"><img src="images/icon-megaphone-p3.svg" alt="" /></div>
+            <div class="cs-mega-part" style="inset:67.59% 37.53% 0% 37.46%"><img src="images/icon-megaphone-p4.svg" alt="" /></div>
+            <div class="cs-mega-part" style="inset:0% 29.32% 88.28% 64.82%"><img src="images/icon-megaphone-p5.svg" alt="" /></div>
+            <div class="cs-mega-part" style="inset:23.44% 5.89% 70.7% 82.4%"><img src="images/icon-megaphone-p6.svg" alt="" /></div>
+            <div class="cs-mega-part" style="inset:5.86% 11.75% 82.42% 76.54%"><img src="images/icon-megaphone-p7.svg" alt="" /></div>
+          </div>
+          <h3 class="cs-problem-title">Inconsistent messaging</h3>
+          <p class="cs-problem-body">Different teams described the company's value differently, creating confusion both internally and externally</p>
+        </div>
+        <div class="cs-problem-card cs-card--attract" data-reveal style="--delay:0.04s">
+          <div class="cs-problem-icon">
+            <img src="images/icon-attract.svg" alt="" />
+          </div>
+          <h3 class="cs-problem-title">No lead generation system</h3>
+          <p class="cs-problem-body">No structured digital pipeline for generating and qualifying leads &mdash; efforts were scattered across channels</p>
+        </div>
+        <div class="cs-problem-card cs-card--puzzle" data-reveal style="--delay:0.12s">
+          <div class="cs-problem-icon">
+            <img src="images/icon-puzzle.svg" alt="" />
+          </div>
+          <h3 class="cs-problem-title">Reactive, not strategic</h3>
+          <p class="cs-problem-body">Campaigns responded to moments rather than being driven by a sequenced, insight-led strategic plan</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ 02 MY ROLE Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <section class="wrap cs-section" id="cs-02">
+      <p class="cs-section-label" data-reveal style="--delay:0s">02 - My role</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">A UX perspective on a marketing problem</h2>
+      <div class="cs-body-text" data-reveal style="--delay:0.14s">
+        <p>I'm not a marketer. But the core skills of UX work &mdash; understanding systems, clarifying communication, mapping flows from user need to outcome &mdash; translated more directly than I expected. I approached this the same way I'd approach a complex product problem: define the real issue before designing the solution.</p>
+        <p>Working alongside <a href="https://www.linkedin.com/in/kayenakeel/" target="_blank" rel="noopener noreferrer" class="cs-magenta cs-inline-link">Kayen Akeel</a>, who brought deep marketing expertise in campaign mechanics and channel strategy, I contributed the structure, synthesis, and systems logic. My job was to take a messy, undefined problem and give it shape &mdash; a clear sequence of thinking that the whole team could act on.</p>
+      </div>
+      <div class="cs-quote-block" data-reveal style="--delay:0.08s">
+        <div class="cs-quote-text">
+          <p class="cs-quote-open">"</p>
+          <p>This was a genuine collaboration, not a solo project. <a href="https://www.linkedin.com/in/kayenakeel/" target="_blank" rel="noopener noreferrer" class="cs-magenta cs-inline-link">Kayen Akeel</a> grounded the strategy in real marketing fundamentals &mdash; lead generation, channel selection, campaign sequencing. I brought the ability to make complex thinking legible, and a designer's instinct for what communicates and what doesn't. The result was stronger for both perspectives being present</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ 03 FRAMEWORK Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <section class="wrap cs-section" id="cs-03">
+      <p class="cs-section-label" data-reveal style="--delay:0s">03 - The framework</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">Inside-out: internal clarity before external growth</h2>
+      <p class="cs-body-text" data-reveal style="--delay:0.14s">The central insight driving the entire roadmap: you cannot effectively market what you don't fully understand internally. Before any campaign runs, the organization needs alignment on what it offers, what it can deliver, and how to talk about it.</p>
+      <p class="cs-body-text" data-reveal style="--delay:0.18s">The roadmap starts with a structured internal survey across all employees &mdash; assessing knowledge of key offerings, ability to communicate value propositions, and clarity on target customers. Survey results, benchmarked against market data, then drive positioning decisions.</p>
+      <div class="cs-steps">
+        <div class="cs-step" data-reveal style="--delay:0s">
+          <div class="cs-step-num">01</div>
+          <div class="cs-step-content">
+            <h3 class="cs-step-title">Internal survey + knowledge audit</h3>
+            <p class="cs-step-body">Assess what employees actually know about OREL IT's offerings across AI, Cloud, and Security &mdash; and their ability to articulate value propositions to different customer types</p>
+          </div>
+        </div>
+        <div class="cs-step-divider"></div>
+        <div class="cs-step" data-reveal style="--delay:0.05s">
+          <div class="cs-step-num">02</div>
+          <div class="cs-step-content">
+            <h3 class="cs-step-title">Insight-driven service positioning</h3>
+            <p class="cs-step-body">Use survey data &mdash; benchmarked against market and customer insights &mdash; to identify which services to lead with. Not everything: the ones OREL IT can genuinely win with</p>
+          </div>
+        </div>
+        <div class="cs-step-divider"></div>
+        <div class="cs-step" data-reveal style="--delay:0.1s">
+          <div class="cs-step-num">03</div>
+          <div class="cs-step-content">
+            <h3 class="cs-step-title">Resource alignment</h3>
+            <p class="cs-step-body">Match prioritized services against actual delivery capacity. Only promote what can be fulfilled &mdash; avoiding over-promising and the operational breakdown that follows</p>
+          </div>
+        </div>
+        <div class="cs-step-divider"></div>
+        <div class="cs-step" data-reveal style="--delay:0.15s">
+          <div class="cs-step-num">04</div>
+          <div class="cs-step-content">
+            <h3 class="cs-step-title">Human enablement</h3>
+            <p class="cs-step-body">Train internal teams on messaging and service clarity. Align sales and marketing. Define clear ownership of every lead channel &mdash; hotline, website, social &mdash; so nothing falls through</p>
+          </div>
+        </div>
+        <div class="cs-step-divider"></div>
+        <div class="cs-step" data-reveal style="--delay:0.2s">
+          <div class="cs-step-num">05</div>
+          <div class="cs-step-content">
+            <h3 class="cs-step-title">Go-to-market execution</h3>
+            <p class="cs-step-body">Only after internal clarity is established do campaigns begin. Brand positioning, messaging frameworks, and lead generation all flow from the foundation built in steps 1Ã¢â‚¬â€œ4</p>
+          </div>
+        </div>
+        <div class="cs-step-divider"></div>
+        <div class="cs-step" data-reveal style="--delay:0.25s">
+          <div class="cs-step-num">06</div>
+          <div class="cs-step-content">
+            <h3 class="cs-step-title">Scale + authority</h3>
+            <p class="cs-step-body">As the pipeline matures, expand reach through thought leadership, whitepapers, and CEO content &mdash; building market authority alongside lead volume</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ 04 CAMPAIGN MESSAGING Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <section class="cs-section cs-messaging-section" id="cs-04">
+      <div class="wrap">
+        <p class="cs-section-label" data-reveal style="--delay:0s">04 - Campaign messaging</p>
+        <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">One master line, three service voices</h2>
+        <p class="cs-body-text" data-reveal style="--delay:0.14s">The main campaign line &mdash; <span class="cs-mono-bold">"Transform Your Business with Smarter Technology"</span> &mdash; anchors everything. Under it, each service area carries its own message that speaks directly to the buyer's problem rather than describing the technology.</p>
+      </div>
+      <div class="cs-messages-band" data-reveal style="--delay:0s">
+        <div class="wrap cs-messages-inner">
+          <div class="cs-message-row">
+            <div class="cs-message-badge cs-badge--red">AI</div>
+            <p class="cs-message-text">"&nbsp;Turn data into decisions with AI-powered solutions&nbsp;"</p>
+          </div>
+          <div class="cs-message-row">
+            <div class="cs-message-badge cs-badge--indigo">Cloud</div>
+            <p class="cs-message-text">"&nbsp;Scale faster, operate smarter with cloud transformation&nbsp;"</p>
+          </div>
+          <div class="cs-message-row">
+            <div class="cs-message-badge cs-badge--green">Security</div>
+            <p class="cs-message-text">"&nbsp;Protect your business before risks become losses&nbsp;"</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap cs-ad-gallery">
+        <div class="cs-ad-item" data-reveal style="--delay:0s">
+          <img src="images/cs-ad-vertical.png" alt="Campaign ad mockups &mdash; vertical format" class="cs-ad-img js-lightbox" data-caption="Campaign ad mockups across AI, Cloud, and Security &mdash; vertical format for social channels" />
+          <p class="cs-img-caption">Campaign ad mockups across AI, Cloud, and Security &mdash; vertical format for social channels</p>
+        </div>
+        <div class="cs-ad-item" data-reveal style="--delay:0.1s">
+          <img src="images/cs-ad-horizontal.png" alt="Campaign ad mockups &mdash; horizontal format" class="cs-ad-img js-lightbox" data-caption="Horizontal format variants showing both dark-theme and light-theme executions across all three service lines" />
+          <p class="cs-img-caption">Horizontal format variants showing both dark-theme and light-theme executions across all three service lines</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ 05 CREATIVE PILLARS Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <section class="wrap cs-section" id="cs-05">
+      <p class="cs-section-label" data-reveal style="--delay:0s">05 - Creative pillars</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">Four content pillars for a coherent brand voice</h2>
+      <div class="cs-body-text" data-reveal style="--delay:0.14s">
+        <p>Rather than posting randomly across channels, the roadmap establishes four creative pillars &mdash; each serving a different audience need and stage of the buyer journey.</p>
+        <p>Every piece of content maps to one of these pillars, ensuring the brand speaks with a consistent and purposeful voice over time.</p>
+      </div>
+      <div class="cs-pillars-grid">
+        <div class="cs-pillar-card" data-reveal style="--delay:0s">
+          <div class="cs-pillar-inner">
+            <p class="cs-pillar-num">Pillar 1</p>
+            <h3 class="cs-pillar-title">Clarity in complexity</h3>
+            <div class="cs-pillar-quote-row">
+              <div class="cs-pillar-bar"></div>
+              <p class="cs-pillar-tagline">"We simplify technology so you can scale faster"</p>
+            </div>
+            <p class="cs-pillar-tags">Educational content &middot; Short videos &middot; Carousels</p>
+          </div>
+        </div>
+        <div class="cs-pillar-card" data-reveal style="--delay:0.08s">
+          <div class="cs-pillar-inner">
+            <p class="cs-pillar-num">Pillar 2</p>
+            <h3 class="cs-pillar-title">Real business impact</h3>
+            <div class="cs-pillar-quote-row">
+              <div class="cs-pillar-bar"></div>
+              <p class="cs-pillar-tagline">"Measurable business results"</p>
+            </div>
+            <p class="cs-pillar-tags">Case studies &middot; Before/after results &middot; ROI storytelling</p>
+          </div>
+        </div>
+        <div class="cs-pillar-card" data-reveal style="--delay:0.04s">
+          <div class="cs-pillar-inner">
+            <p class="cs-pillar-num">Pillar 3</p>
+            <h3 class="cs-pillar-title">Trust &amp; partnership</h3>
+            <div class="cs-pillar-quote-row">
+              <div class="cs-pillar-bar"></div>
+              <p class="cs-pillar-tagline">"A partner you can scale with"</p>
+            </div>
+            <p class="cs-pillar-tags">Client testimonials &middot; Certifications &middot; Long partnerships</p>
+          </div>
+        </div>
+        <div class="cs-pillar-card" data-reveal style="--delay:0.12s">
+          <div class="cs-pillar-inner">
+            <p class="cs-pillar-num">Pillar 4</p>
+            <h3 class="cs-pillar-title">Future-ready enterprises</h3>
+            <div class="cs-pillar-quote-row">
+              <div class="cs-pillar-bar"></div>
+              <p class="cs-pillar-tagline">"Helping businesses stay ahead of what's next"</p>
+            </div>
+            <p class="cs-pillar-tags">Thought leadership &middot; CEO content &middot; Podcasts</p>
+          </div>
+        </div>
+      </div>
+      <div class="cs-pillar-gallery">
+        <div class="cs-pillar-img-wrap" data-reveal style="--delay:0s">
+          <img
+            src="images/cs-pillar-1.png"
+            alt="Pillar 1 &mdash; Clarity in Complexity"
+            class="cs-pillar-img js-lightbox"
+            data-caption="Pillar 1 execution: 'Clarity in Complexity' &mdash; breaking down AI, Cloud, and Security for business audiences"
+          />
+          <p class="cs-img-caption">Pillar 1 execution: "Clarity in Complexity" &mdash; breaking down AI, Cloud, and Security for business audiences</p>
+        </div>
+        <div class="cs-pillar-img-wrap" data-reveal style="--delay:0.08s">
+          <img
+            src="images/cs-pillar-2.png"
+            alt="Pillar 2 &mdash; Real business impact"
+            class="cs-pillar-img js-lightbox"
+            data-caption="Pillar 2 &mdash; Real business impact: before/after storytelling with measurable outcomes"
+          />
+          <p class="cs-img-caption">Pillar 2 &mdash; Real business impact: before/after storytelling with measurable outcomes</p>
+        </div>
+        <div class="cs-pillar-img-wrap" data-reveal style="--delay:0.04s">
+          <img
+            src="images/cs-pillar-3.png"
+            alt="Pillar 3 &mdash; Trust & partnership"
+            class="cs-pillar-img js-lightbox"
+            data-caption="Pillar 3 &mdash; Trust &amp; partnership: client testimonials, certifications, enterprise credibility"
+          />
+          <p class="cs-img-caption">Pillar 3 &mdash; Trust &amp; partnership: client testimonials, certifications, enterprise credibility</p>
+        </div>
+        <div class="cs-pillar-img-wrap" data-reveal style="--delay:0.12s">
+          <img
+            src="images/cs-pillar-4.png"
+            alt="Pillar 4 &mdash; Future-ready enterprises"
+            class="cs-pillar-img js-lightbox"
+            data-caption="Pillar 4 &mdash; Future-ready enterprises: vision and leadership positioning, thought leadership content"
+          />
+          <p class="cs-img-caption">Pillar 4 &mdash; Future-ready enterprises: vision and leadership positioning, thought leadership content</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ 06 CAMPAIGN STRUCTURE Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <section class="wrap cs-section" id="cs-06">
+      <p class="cs-section-label" data-reveal style="--delay:0s">06 - Campaign structure</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">A sequenced 9-month execution roadmap</h2>
+      <div class="cs-body-text" data-reveal style="--delay:0.14s">
+        <p>The roadmap phases execution deliberately &mdash; building awareness first, then activating lead generation once brand clarity is established, then scaling authority through premium content.</p>
+        <p>This avoids the common mistake of running conversion campaigns before the audience knows who you are.</p>
+      </div>
+      <div class="cs-phases">
+        <div class="cs-phase" data-reveal style="--delay:0s">
+          <div class="cs-phase-left">
+            <div class="cs-phase-circle"><span>01</span></div>
+            <div class="cs-phase-line"></div>
+          </div>
+          <div class="cs-phase-right">
+            <p class="cs-phase-period">Month 1 - 3</p>
+            <h3 class="cs-phase-title">Foundation + Awareness</h3>
+            <div class="cs-phase-tags">
+              <span class="cs-phase-tag">LinkedIn - B2B primary</span>
+              <span class="cs-phase-tag">Meta retargeting</span>
+              <span class="cs-phase-tag">Website revamp</span>
+            </div>
+          </div>
+        </div>
+        <div class="cs-phase" data-reveal style="--delay:0.08s">
+          <div class="cs-phase-left">
+            <div class="cs-phase-circle"><span>02</span></div>
+            <div class="cs-phase-line"></div>
+          </div>
+          <div class="cs-phase-right">
+            <p class="cs-phase-period">Month 3 - 9</p>
+            <h3 class="cs-phase-title">Lead Generation</h3>
+            <div class="cs-phase-tags">
+              <span class="cs-phase-tag">LinkedIn + Meta lead forms</span>
+              <span class="cs-phase-tag">WhatsApp / Google campaigns</span>
+              <span class="cs-phase-tag">Webinar funnels</span>
+            </div>
+          </div>
+        </div>
+        <div class="cs-phase" data-reveal style="--delay:0.16s">
+          <div class="cs-phase-left">
+            <div class="cs-phase-circle"><span>03</span></div>
+          </div>
+          <div class="cs-phase-right">
+            <p class="cs-phase-period">Month 6 - 9</p>
+            <h3 class="cs-phase-title">Scale &amp; Authority</h3>
+            <div class="cs-phase-tags">
+              <span class="cs-phase-tag">Case study campaigns</span>
+              <span class="cs-phase-tag">Whitepapers</span>
+              <span class="cs-phase-tag">CEO thought leadership</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cs-body-text cs-cadence-intro" data-reveal style="--delay:0s">Alongside the phased approach, a weekly content cadence ensures channels stay active throughout all phases &mdash; feeding both awareness and conversion simultaneously.</p>
+      <div class="cs-cadence">
+        <div class="cs-cadence-item" data-reveal style="--delay:0s">
+          <p class="cs-cadence-num" data-count="2" data-suffix="x">2x</p>
+          <p class="cs-cadence-label">Educational<br>AI / Cloud / Security</p>
+        </div>
+        <div class="cs-cadence-item" data-reveal style="--delay:0.06s">
+          <p class="cs-cadence-num" data-count="1" data-suffix="x">1x</p>
+          <p class="cs-cadence-label">Case Study<br>Result story</p>
+        </div>
+        <div class="cs-cadence-item" data-reveal style="--delay:0.12s">
+          <p class="cs-cadence-num" data-count="1" data-suffix="x">1x</p>
+          <p class="cs-cadence-label">Thought<br>Leadership</p>
+        </div>
+        <div class="cs-cadence-item" data-reveal style="--delay:0.18s">
+          <p class="cs-cadence-num" data-count="1" data-suffix="x">1x</p>
+          <p class="cs-cadence-label">Conversion<br>Post</p>
+        </div>
+        <div class="cs-cadence-item cs-cadence-item--total" data-reveal style="--delay:0.24s">
+          <p class="cs-cadence-num cs-cadence-num--red" data-count="5" data-suffix="x">5x</p>
+          <p class="cs-cadence-label cs-cadence-label--red">per week total</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ 07 SALES ALIGNMENT Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <section class="wrap cs-section" id="cs-07">
+      <p class="cs-section-label" data-reveal style="--delay:0s">07 - Sales alignment</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">Marketing and sales as one system</h2>
+      <div class="cs-body-text" data-reveal style="--delay:0.14s">
+        <p>One of the most overlooked parts of any marketing strategy is the handoff between marketing and sales. The roadmap treats these as a single integrated system rather than separate functions &mdash; ensuring that every lead generated has a clear owner, a defined follow-up process, and accountability for conversion.</p>
+        <p>This means CRM tracking from first touch, aligned messaging between what's advertised and what's pitched, and shared metrics that hold both teams accountable for the end result &mdash; not just their respective stages.</p>
+      </div>
+      <div class="cs-quote-block" style="margin-top:40px; --delay:0.08s" data-reveal>
+        <div class="cs-quote-text">
+          <p class="cs-quote-open">"</p>
+          <p>Marketing generates demand. Sales converts demand. Both must be aligned from Day 1 &mdash; not retrofitted after campaigns are already running. This principle shaped how we structured the entire go-to-market plan</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ 08 IMPACT Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <section class="wrap cs-section" id="cs-08">
+      <p class="cs-section-label" data-reveal style="--delay:0s">08 &middot; Impact</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">10 days of work. Early signals that matter</h2>
+      <div class="cs-body-text" data-reveal style="--delay:0.14s">
+        <p>This roadmap is new. There are no vanity metrics to report, no polished before-and-after graph, and no inflated numbers. But honesty about where we are is part of good strategy work &mdash; and the early signals are real.</p>
+        <p>In the weeks since completing the roadmap, I began applying the positioning and messaging frameworks directly &mdash; getting deeply familiar with OREL IT's services, identifying the right audiences, and putting the strategy into practice myself. That hands-on approach produced the first tangible results.</p>
+      </div>
+      <div class="cs-impact-list">
+        <div class="cs-impact-card" data-reveal style="--delay:0s">
+          <div class="cs-impact-card-content">
+            <p class="cs-impact-quote-open">"</p>
+            <p><span class="cs-impact-title">A new lead generated &mdash; by understanding the company first.</span> <span class="cs-impact-body">The roadmap's core principle is that internal clarity comes before external campaigns.</span></p>
+            <p class="cs-impact-body">After spending time truly internalizing OREL IT's services, positioning, and ideal customers, I was able to identify and bring in the company's first lead attributable to this strategy &mdash; not through a paid campaign, but through understanding.</p>
+            <p class="cs-impact-body">That's exactly what the framework was designed to enable.</p>
+          </div>
+        </div>
+        <div class="cs-impact-card" data-reveal style="--delay:0.08s">
+          <div class="cs-impact-card-content">
+            <p class="cs-impact-quote-open">"</p>
+            <p><span class="cs-impact-title">Lead tracking process implemented in Jira.</span> <span class="cs-impact-body">One of the roadmap's non-negotiables was that marketing and sales must function as one system. Through research and direct communication with the sales team, I was able to surface the gaps and make the case for a structured process.</span></p>
+            <p class="cs-impact-body">That led the sales pillar to build and implement a lead tracking workflow in Jira &mdash; giving the team a single, accountable place to capture every incoming lead, track its status, and ensure proper follow-up. The process is live and in use.</p>
+            <p class="cs-impact-body">My role was identifying the need and driving the conversation that made it happen.</p>
+          </div>
+        </div>
+        <div class="cs-impact-card" data-reveal style="--delay:0.16s">
+          <div class="cs-impact-card-content">
+            <p class="cs-impact-quote-open">"</p>
+            <p><span class="cs-impact-title">Full strategy delivered in 10 working days.</span> <span class="cs-impact-body">The complete roadmap &mdash; internal alignment logic, insight-driven positioning, resource framework, four creative pillars, campaign messaging, a 9-month phased execution plan, and sales alignment model &mdash; was researched, structured, designed, and presented in 10 days.</span></p>
+            <p class="cs-impact-body">For a UX guy operating outside their primary domain, with no existing template to reference, this required first-principles thinking and disciplined, focused execution.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-quote-block" style="margin-top:64px; --delay:0.08s" data-reveal>
+        <div class="cs-quote-text">
+          <p class="cs-quote-open">"</p>
+          <p>The roadmap is new and the full 9-month execution is only just beginning. Bigger results &mdash; pipeline volume, revenue influence, brand awareness growth &mdash; will come as the strategy matures and the team executes against it. What's meaningful right now is that the foundation is solid, the first signal is positive, and the infrastructure to track everything that follows is already in place.</p>
+        </div>
+        <p class="cs-quote-attr">&mdash; A note on where things stand</p>
+      </div>
+    </section>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ 09 REFLECTION Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <section class="wrap cs-section" id="cs-09">
+      <p class="cs-section-label" data-reveal style="--delay:0s">09 &middot; Reflection</p>
+      <h2 class="cs-section-heading" data-reveal style="--delay:0.08s">What stepping outside your role teaches you</h2>
+      <p class="cs-body-text" data-reveal style="--delay:0.14s">This was genuinely hard. Not because the thinking was beyond me, but because I had no template to follow, no previous work to reference, and no certainty that what I was producing was right. That discomfort turned out to be one of the most productive states I've worked in.</p>
+      <h2 class="cs-section-heading" style="margin-top:60px; --delay:0s" data-reveal>Key takeaways</h2>
+      <div class="cs-takeaways">
+        <div class="cs-takeaway" data-reveal style="--delay:0s">
+          <div class="cs-takeaway-bar"></div>
+          <p><span class="cs-mono-medium">Systems thinking transfers across disciplines.</span> The inside-out logic &mdash; internal clarity before external campaigns &mdash; is the same principle I apply in UX: understand the full system before designing any part of it. The domain was new. The thinking pattern wasn't.</p>
+        </div>
+        <div class="cs-takeaway" data-reveal style="--delay:0.08s">
+          <div class="cs-takeaway-bar"></div>
+          <p><span class="cs-mono-medium">Collaboration is a force multiplier, not a fallback.</span> Working with <a href="https://www.linkedin.com/in/kayenakeel/" target="_blank" rel="noopener noreferrer" class="cs-magenta cs-inline-link">Kayen</a> wasn't about covering my weaknesses &mdash; it was about combining two genuinely different perspectives to produce something neither of us would have built alone.</p>
+        </div>
+        <div class="cs-takeaway" data-reveal style="--delay:0.16s">
+          <div class="cs-takeaway-bar"></div>
+          <p><span class="cs-mono-semibold">Internal alignment is the most underrated part of marketing.</span> The insight that shaped the entire roadmap &mdash; that you cannot market what you don't understand internally &mdash; is obvious in hindsight but almost never addressed first in practice.</p>
+        </div>
+        <div class="cs-takeaway" data-reveal style="--delay:0.24s">
+          <div class="cs-takeaway-bar"></div>
+          <p><span class="cs-mono-semibold">Being a UX guy made me a better strategist here.</span> The ability to simplify complexity, sequence information, and communicate clearly across audiences &mdash; those aren't marketing skills or design skills. They're thinking skills, and they apply everywhere.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ã¢â€â‚¬Ã¢â€â‚¬ FOOTER / CONTACT Ã¢â€â‚¬Ã¢â€â‚¬ -->
+    <footer class="footer">
+      <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll to top">
+        <img src="images/scroll-up.svg" alt="" width="100" height="100" />
+      </button>
+      <div class="wrap footer-body">
+        <div class="footer-left">
+          <h2 class="footer-heading">Let's build something <span class="magenta">meaningful</span></h2>
+          <p class="footer-sub">Open to opportunities, collaborations, and conversations around building impactful products</p>
+          <div class="footer-cta">
+            <a href="/Sidath_Heenatigala_Resume.pdf" download="Sidath_Heenatigala_Resume.pdf" class="btn btn--blue">Download Resume</a>
+            <div class="mail-picker" id="cs-mail-picker">
+              <button class="btn btn--pink" id="cs-mail-picker-trigger" aria-haspopup="true" aria-expanded="false" type="button">Let's talk</button>
+              <div class="mail-picker__menu" id="cs-mail-picker-menu" role="menu">
+                <a class="mail-picker__item" href="https://mail.google.com/mail/?view=cm&fs=1&to=sidathdesigns@gmail.com&su=Let%27s%20work%20together&body=Hi%20Sidath%2C" target="_blank" rel="noopener noreferrer" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z" fill="#fff" fill-opacity=".08"/><path d="M22 6L12 13 2 6" stroke="#EA4335" stroke-width="1.8" stroke-linecap="round"/><path d="M2 6l10 7 10-7" stroke="#EA4335" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  Gmail
+                </a>
+                <a class="mail-picker__item" href="https://outlook.office.com/mail/deeplink/compose?to=sidathdesigns@gmail.com&subject=Let%27s%20work%20together&body=Hi%20Sidath%2C" target="_blank" rel="noopener noreferrer" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="20" height="16" rx="2" fill="#0078D4" fill-opacity=".15"/><path d="M2 8h20M8 4v16" stroke="#0078D4" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  Outlook
+                </a>
+                <a class="mail-picker__item" href="https://compose.mail.yahoo.com/?to=sidathdesigns@gmail.com&subject=Let%27s%20work%20together&body=Hi%20Sidath%2C" target="_blank" rel="noopener noreferrer" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 5l6 8v6h6v-6l6-8H3z" fill="#6001D2" fill-opacity=".2" stroke="#6001D2" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                  Yahoo Mail
+                </a>
+                <div class="mail-picker__divider"></div>
+                <a class="mail-picker__item mail-picker__item--muted" href="mailto:sidathdesigns@gmail.com?subject=Let%27s%20work%20together&body=Hi%20Sidath%2C" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="5" width="20" height="14" rx="2" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/><path d="M2 9l10 6 10-6" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  Default Mail App
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/in/sidath-heenatigala/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="images/icon-linkedin.svg" alt="LinkedIn" /></a>
+          <a href="https://www.behance.net/sidath_Heenatigala" target="_blank" rel="noopener noreferrer" aria-label="Behance"><img src="images/icon-behance.svg" alt="Behance" /></a>
+          <a href="https://dribbble.com/sidath" target="_blank" rel="noopener noreferrer" aria-label="Dribbble"><img src="images/icon-dribbble.svg" alt="Dribbble" /></a>
+          <a href="https://www.tiktok.com/@siddiwithstrings" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="images/icon-tiktok.svg" alt="TikTok" /></a>
+          <a href="https://www.youtube.com/@SidathHeenatigala" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/icon-youtube.svg" alt="YouTube" /></a>
+          <a href="https://music.apple.com/us/artist/sidath-heenatigala/1533016012" target="_blank" rel="noopener noreferrer" aria-label="Apple Music"><img src="images/icon-apple-music.svg" alt="Apple Music" /></a>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /.cs-main -->
+
+  <!-- Ã¢â€â‚¬Ã¢â€â‚¬ COPYRIGHT BAR + PRODUCT STORIES NAV Ã¢â€â‚¬Ã¢â€â‚¬ -->
+  <div class="footer-copy-bar">
+    <div class="wrap footer-copy-bar__inner">
+      <p class="footer-copy">&copy; 2026 | Designed &amp; Developed by Sidath Heenatigala. | All rights reserved</p>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* Ã¢â€â‚¬Ã¢â€â‚¬ CLOSE BUTTON Ã¢â€â‚¬Ã¢â€â‚¬ */
+    /* Always navigate to / directly &mdash; avoids bfcache restoring the
+       orange overlay that was injected during the open transition */
+    document.getElementById('cs-close').addEventListener('click', function () {
+      document.body.style.transition = 'opacity 0.35s ease';
+      document.body.style.opacity = '0';
+      setTimeout(function () {
+        window.location.href = '/';
+      }, 340);
+    });
+
+    /* If this page is restored from bfcache (browser back button), reset opacity */
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) {
+        document.body.style.opacity   = '';
+        document.body.style.transition = '';
+      }
+    });
+
+    /* Ã¢â€â‚¬Ã¢â€â‚¬ HAMBURGER MENU Ã¢â€â‚¬Ã¢â€â‚¬ */
+    var menuEl       = document.getElementById('cs-menu');
+    var menuBackdrop = document.getElementById('cs-menu-backdrop');
+    var menuSpacer   = document.getElementById('cs-menu-spacer');
+    var menuTrigger  = document.getElementById('cs-menu-trigger');
+    var menuClose    = document.getElementById('cs-nav-menu-close');
+    var navEl        = document.getElementById('cs-nav');
+    var prevFocus    = null;
+    var savedScrollY = 0;
+    var menuScrollLockTimer = null;
+
+    function _menuNoScroll(e) { e.preventDefault(); }
+
+    function openMenu() {
+      savedScrollY = window.scrollY;
+      /* Jump to top so nav + fixed menu rows are visually aligned */
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      navEl.classList.add('cs-nav--menu-open');
+      menuEl.classList.add('cs-menu--open');
+      menuSpacer.classList.add('cs-menu-spacer--open');
+      menuBackdrop.classList.add('cs-menu-backdrop--open');
+      menuEl.setAttribute('aria-hidden', 'false');
+      menuTrigger.setAttribute('aria-expanded', 'true');
+      /* Lock scroll once animation settles */
+      menuScrollLockTimer = setTimeout(function () {
+        document.addEventListener('wheel',     _menuNoScroll, { passive: false });
+        document.addEventListener('touchmove', _menuNoScroll, { passive: false });
+      }, 480);
+      prevFocus = document.activeElement;
+      setTimeout(function () { menuClose.focus({ preventScroll: true }); }, 50);
+      document.addEventListener('keydown', menuKeydown);
+    }
+
+    function closeMenu() {
+      clearTimeout(menuScrollLockTimer);
+      document.removeEventListener('wheel',     _menuNoScroll);
+      document.removeEventListener('touchmove', _menuNoScroll);
+      navEl.classList.remove('cs-nav--menu-open');
+      menuEl.classList.remove('cs-menu--open');
+      menuSpacer.classList.remove('cs-menu-spacer--open');
+      menuBackdrop.classList.remove('cs-menu-backdrop--open');
+      menuEl.setAttribute('aria-hidden', 'true');
+      menuTrigger.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('keydown', menuKeydown);
+      if (prevFocus) prevFocus.focus({ preventScroll: true });
+      /* Restore scroll position after spacer collapses */
+      setTimeout(function () {
+        window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+      }, 460);
+    }
+
+    function menuKeydown(e) {
+      if (e.key === 'Escape') { closeMenu(); return; }
+      if (e.key !== 'Tab') return;
+      var focusable = [menuClose].concat(
+        Array.from(menuEl.querySelectorAll('a[href]:not(.cs-menu-product--soon)'))
+      );
+      var first = focusable[0];
+      var last  = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+      }
+    }
+
+  /* Social picker popup — replaces full overlay on hamburger click */
+  (function () {
+    var picker     = document.getElementById('cs-social-picker');
+    var pickerMenu = document.getElementById('cs-social-picker-menu');
+    function openPicker()  { pickerMenu.classList.add('is-open'); picker.classList.add('is-open'); menuTrigger.setAttribute('aria-expanded', 'true');  }
+    function closePicker() { pickerMenu.classList.remove('is-open'); picker.classList.remove('is-open'); menuTrigger.setAttribute('aria-expanded', 'false'); }
+    menuTrigger.addEventListener('click', function (e) { e.stopPropagation(); pickerMenu.classList.contains('is-open') ? closePicker() : openPicker(); });
+    document.addEventListener('click', function (e) { if (!picker.contains(e.target)) closePicker(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePicker(); });
+    window.addEventListener('scroll', function () { closePicker(); }, { passive: true });
+  })();
+  /* menuTrigger.addEventListener('click', openMenu); — replaced by social picker above */
+    menuClose.addEventListener('click', closeMenu);
+    menuBackdrop.addEventListener('click', closeMenu);
+
+    /* Polished click-then-navigate on product rows */
+    menuEl.querySelectorAll('.cs-menu-product:not(.cs-menu-product--soon)').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        closeMenu();
+        var href = link.getAttribute('href');
+        setTimeout(function () { window.location.href = href; }, 320);
+      });
+    });
+
+    /* Ã¢â€â‚¬Ã¢â€â‚¬ LIGHTBOX Ã¢â€â‚¬Ã¢â€â‚¬ */
+    var lightboxEl   = document.getElementById('cs-lightbox');
+    var lightboxImg  = document.getElementById('cs-lightbox-img');
+    var lightboxCap  = document.getElementById('cs-lightbox-caption');
+    var lightboxBack = document.getElementById('cs-lightbox-backdrop');
+    var lightboxClose = document.getElementById('cs-lightbox-close');
+
+    function _noScroll(e) { e.preventDefault(); }
+
+    function openLightbox(src, alt, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || '';
+      lightboxCap.textContent = caption || '';
+      lightboxEl.classList.add('cs-lightbox--open');
+      lightboxEl.setAttribute('aria-hidden', 'false');
+      document.addEventListener('wheel',     _noScroll, { passive: false });
+      document.addEventListener('touchmove', _noScroll, { passive: false });
+      lightboxClose.focus({ preventScroll: true });
+      document.addEventListener('keydown', lightboxKeydown);
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove('cs-lightbox--open');
+      lightboxEl.setAttribute('aria-hidden', 'true');
+      document.removeEventListener('wheel',     _noScroll);
+      document.removeEventListener('touchmove', _noScroll);
+      document.removeEventListener('keydown', lightboxKeydown);
+    }
+
+    function lightboxKeydown(e) {
+      if (e.key === 'Escape') closeLightbox();
+    }
+
+    document.querySelectorAll('.js-lightbox').forEach(function (img) {
+      img.addEventListener('click', function () {
+        openLightbox(img.src, img.alt, img.dataset.caption);
+      });
+    });
+
+    lightboxBack.addEventListener('click', closeLightbox);
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    /* Ã¢â€â‚¬Ã¢â€â‚¬ SCROLL REVEAL Ã¢â€â‚¬Ã¢â€â‚¬ */
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion) {
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('[data-reveal]').forEach(function (el) {
+        revealObserver.observe(el);
+      });
+    } else {
+      document.querySelectorAll('[data-reveal]').forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+    }
+
+    /* Ã¢â€â‚¬Ã¢â€â‚¬ COUNTER ANIMATION Ã¢â€â‚¬Ã¢â€â‚¬ */
+    var counterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el      = entry.target;
+        var target  = parseInt(el.dataset.count, 10);
+        var suffix  = el.dataset.suffix || '';
+        var duration = 900;
+        var start   = null;
+
+        function step(timestamp) {
+          if (!start) start = timestamp;
+          var progress = Math.min((timestamp - start) / duration, 1);
+          var eased    = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = target + suffix;
+          }
+        }
+
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(step);
+        }
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      counterObserver.observe(el);
+    });
+
+    /* â”€â”€ SUMMARY MODAL â”€â”€ */
+    var summaryModal    = document.getElementById('cs-summary-modal');
+    var summaryClose    = document.getElementById('cs-summary-close');
+    var summaryBackdrop = document.getElementById('cs-summary-backdrop');
+
+    function openSummary() {
+      summaryModal.classList.add('cs-summary-modal--open');
+      summaryModal.setAttribute('aria-hidden', 'false');
+      summaryClose.focus();
+    }
+    function closeSummary() {
+      summaryModal.classList.remove('cs-summary-modal--open');
+      summaryModal.setAttribute('aria-hidden', 'true');
+    }
+
+    var summaryFab      = document.getElementById('cs-summary-fab');
+    summaryFab.addEventListener('click', openSummary);
+    summaryClose.addEventListener('click', closeSummary);
+    summaryBackdrop.addEventListener('click', closeSummary);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && summaryModal.classList.contains('cs-summary-modal--open')) {
+        closeSummary();
+      }
+    });
+
+    /* Ã¢â€â‚¬Ã¢â€â‚¬ SHRINKING NAV ON SCROLL Ã¢â€â‚¬Ã¢â€â‚¬ */
+    var csNavEl = document.getElementById('cs-nav');
+    function onScroll() {
+      if (window.scrollY > 10) {
+        csNavEl.classList.add('cs-nav--scrolled');
+      } else {
+        csNavEl.classList.remove('cs-nav--scrolled');
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+  })();
+
+  /* Ã¢â€â‚¬Ã¢â€â‚¬ Mail picker popover Ã¢â€â‚¬Ã¢â€â‚¬ */
+  (function () {
+    var trigger = document.getElementById('cs-mail-picker-trigger');
+    var menu    = document.getElementById('cs-mail-picker-menu');
+
+    function open() {
+      menu.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+    function close() {
+      menu.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+    function toggle() {
+      menu.classList.contains('is-open') ? close() : open();
+    }
+
+    trigger.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+    document.addEventListener('click', function (e) {
+      if (!document.getElementById('cs-mail-picker').contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+
+  document.getElementById('scroll-top-btn').addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" preserveAspectRatio="xMidYMid meet">
+<style>
+  @keyframes sa-line {
+    0%,100% { opacity: 0; stroke-dashoffset: 32; }
+    20%,70% { opacity: 1; stroke-dashoffset: 0; }
+  }
+  @keyframes sa-bubble {
+    0%,10%  { transform: scale(.6) translateX(12px); opacity: 0; }
+    25%,75% { transform: scale(1)  translateX(0);    opacity: 1; }
+    90%,100%{ transform: scale(.6) translateX(12px); opacity: 0; }
+  }
+  @keyframes sa-spark {
+    0%,100% { transform: rotate(0deg); opacity: .7; }
+    25%     { transform: rotate(20deg); opacity: 1; }
+    75%     { transform: rotate(-20deg); opacity: .5; }
+  }
+  @keyframes sa-rline {
+    0%,100%{ opacity: 0; stroke-dashoffset: 53; }
+    35%,70%{ opacity: 1; stroke-dashoffset: 0; }
+  }
+  .sa-l1 { stroke-dasharray: 32; animation: sa-line 4s ease-in-out infinite 0s; }
+  .sa-l2 { stroke-dasharray: 32; animation: sa-line 4s ease-in-out infinite .35s; }
+  .sa-l3 { stroke-dasharray: 32; animation: sa-line 4s ease-in-out infinite .70s; }
+  .sa-l4 { stroke-dasharray: 32; animation: sa-line 4s ease-in-out infinite 1.05s; }
+  .sa-bubble-g { transform-origin: 175px 57px; animation: sa-bubble 4s ease-in-out infinite; }
+  .sa-spark-g  { transform-origin: 151px 54px; animation: sa-spark 3s ease-in-out infinite; }
+  .sa-rl1 { stroke-dasharray: 53; animation: sa-rline 4s ease-in-out infinite .5s; }
+  .sa-rl2 { stroke-dasharray: 53; animation: sa-rline 4s ease-in-out infinite .85s; }
+</style>
+
+<rect x="0" y="0" width="240" height="180" fill="#A855F7"/>
+
+<!-- Device frame (left panel) -->
+<rect x="24" y="18" width="86.4" height="135" rx="4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<line x1="67.2" y1="18" x2="67.2" y2="153" stroke="#fff" stroke-width="1.5"/>
+
+<!-- Left panel content lines (appear in sequence) -->
+<line x1="31.2" y1="36" x2="62.4" y2="36" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2" class="sa-l1"/>
+<line x1="31.2" y1="54" x2="62.4" y2="54" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2" class="sa-l2"/>
+<line x1="31.2" y1="72" x2="62.4" y2="72" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2" class="sa-l3"/>
+<line x1="31.2" y1="90" x2="62.4" y2="90" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2" class="sa-l4"/>
+
+<!-- Chat bubble (pops in from right) -->
+<g class="sa-bubble-g">
+  <rect x="129.6" y="32.4" width="91.2" height="54" rx="8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M129.6,68.4 L112.8,81 L129.6,81 Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- plus/cross icon inside bubble (animated) -->
+  <g class="sa-spark-g">
+    <line x1="151.2" y1="46" x2="151.2" y2="62" stroke="#fff" stroke-width="1.2"/>
+    <line x1="143.2" y1="54" x2="159.2" y2="54" stroke="#fff" stroke-width="1.2"/>
+    <line x1="146.2" y1="49" x2="156.2" y2="59" stroke="#ffffffaa" stroke-width=".8"/>
+    <line x1="146.2" y1="59" x2="156.2" y2="49" stroke="#ffffffaa" stroke-width=".8"/>
+  </g>
+</g>
+
+<!-- Right panel sub-lines -->
+<line x1="144" y1="68.4" x2="206.4" y2="68.4" stroke="#ffffffbb" stroke-width=".8" stroke-dasharray="3 2" class="sa-rl1"/>
+<line x1="144" y1="77.4" x2="196.8" y2="77.4" stroke="#ffffffbb" stroke-width=".8" stroke-dasharray="3 2" class="sa-rl2"/>
+</svg>

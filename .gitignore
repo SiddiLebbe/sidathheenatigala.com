@@ -1,0 +1,5 @@
+node_modules/
+.netlify/
+.wrangler/
+.env*
+.DS_Store

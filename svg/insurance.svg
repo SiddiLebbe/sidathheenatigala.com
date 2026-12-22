@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" preserveAspectRatio="xMidYMid meet">
+<style>
+  @keyframes ins-row {
+    0%,100% { opacity: 0; transform: translateY(6px); }
+    25%,75% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ins-check {
+    0%,40%  { stroke-dashoffset: 22; }
+    70%,85% { stroke-dashoffset: 0; }
+    100%    { stroke-dashoffset: 22; }
+  }
+  @keyframes ins-submit {
+    0%,100% { opacity: .7; }
+    50%     { opacity: 1; box-shadow: 0 0 8px #fff4; }
+  }
+  @keyframes ins-field-line {
+    0%,100% { stroke-dashoffset: 75; }
+    30%,70% { stroke-dashoffset: 0; }
+  }
+  .ins-r1 { animation: ins-row 4.5s ease-in-out infinite 0s; }
+  .ins-r2 { animation: ins-row 4.5s ease-in-out infinite .4s; }
+  .ins-r3 { animation: ins-row 4.5s ease-in-out infinite .8s; }
+  .ins-r4 { animation: ins-row 4.5s ease-in-out infinite 1.2s; }
+  .ins-r5 { animation: ins-row 4.5s ease-in-out infinite 1.6s; }
+  .ins-r6 { animation: ins-row 4.5s ease-in-out infinite 2.0s; }
+  .ins-check { stroke-dasharray: 22; animation: ins-check 4.5s ease-in-out infinite 2.4s; }
+  .ins-fl1 { stroke-dasharray: 75; animation: ins-field-line 4.5s ease-in-out infinite 0s; }
+  .ins-fl2 { stroke-dasharray: 75; animation: ins-field-line 4.5s ease-in-out infinite .4s; }
+  .ins-fl3 { stroke-dasharray: 75; animation: ins-field-line 4.5s ease-in-out infinite .8s; }
+  .ins-sub { animation: ins-submit 2.5s ease-in-out infinite 3s; }
+</style>
+
+<rect x="0" y="0" width="240" height="180" fill="#6366F1"/>
+
+<!-- Form row 1 -->
+<g class="ins-r1">
+  <rect x="28.8" y="19.8" width="182.4" height="18" rx="4" fill="none" stroke="#ffffffcc" stroke-width="1.2"/>
+  <line x1="38.4" y1="29.7" x2="112.8" y2="29.7" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2" class="ins-fl1"/>
+</g>
+<!-- Form row 2 -->
+<g class="ins-r2">
+  <rect x="28.8" y="45" width="182.4" height="18" rx="4" fill="none" stroke="#ffffffcc" stroke-width="1.2"/>
+  <line x1="38.4" y1="54.9" x2="112.8" y2="54.9" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2" class="ins-fl2"/>
+</g>
+<!-- Form row 3 -->
+<g class="ins-r3">
+  <rect x="28.8" y="70.2" width="182.4" height="18" rx="4" fill="none" stroke="#ffffffcc" stroke-width="1.2"/>
+  <line x1="38.4" y1="80.1" x2="112.8" y2="80.1" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2" class="ins-fl3"/>
+</g>
+<!-- Smaller rows -->
+<g class="ins-r4">
+  <rect x="28.8" y="100.8" width="84" height="18" rx="4" fill="none" stroke="#ffffffcc" stroke-width="1.2"/>
+</g>
+<g class="ins-r5">
+  <rect x="127.2" y="100.8" width="84" height="18" rx="4" fill="none" stroke="#ffffffcc" stroke-width="1.2"/>
+</g>
+<!-- Submit button -->
+<g class="ins-r6">
+  <rect x="48" y="129.6" width="144" height="28.8" rx="8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" class="ins-sub"/>
+  <line x1="72"  y1="138.6" x2="156" y2="138.6" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2"/>
+  <line x1="81.6" y1="149.4" x2="168" y2="149.4" stroke="#ffffffbb" stroke-width=".9" stroke-dasharray="3 2"/>
+  <!-- Checkmark circle -->
+  <circle cx="57.6" cy="144" r="13.2" fill="none" stroke="#fff" stroke-width="1.5"/>
+  <polyline points="50.4,144 56.4,149.4 64.8,138.6" fill="none" stroke="#fff" stroke-width="1.5"
+    stroke-linecap="round" stroke-linejoin="round" class="ins-check"/>
+</g>
+</svg>
