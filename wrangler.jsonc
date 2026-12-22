@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sidathheenatigala-com",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  "assets": { "directory": "." },
+  "routes": [
+    { "pattern": "sidathheenatigala.com", "custom_domain": true },
+    { "pattern": "www.sidathheenatigala.com", "custom_domain": true }
+  ]
+}
