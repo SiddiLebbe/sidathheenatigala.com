@@ -2728,3 +2728,17 @@
   .genie-process-inner { flex-direction: column; align-items: center; gap: 28px; }
   .genie-process-step  { flex: none; width: 100%; text-align: center; }
 }
+/* -- AWARDS BAND: one logo per organisation, its awards beneath -- */
+.award-brand { flex: 1; min-width: 0; text-align: center; }
+.award-brand-logo { height: 58px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+.award-brand-img { display: block; width: auto; }
+.award-brand-img--slasscom { height: 37px; }
+.award-brand-img--lankapay { height: 58px; }
+.award-brand-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.award-brand-list li { font-size: 24px; font-weight: 700; line-height: 1.15; letter-spacing: -0.72px; color: #9a9898; }
+@media (max-width: 1024px) { .award-brand-list li { font-size: 18px; } }
+@media (max-width: 768px) {
+  .award-brand { text-align: left; }
+  .award-brand-logo { justify-content: flex-start; height: auto; margin-bottom: 14px; }
+  .award-brand-list li { font-size: 16px; }
+}
