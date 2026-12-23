@@ -1,0 +1,25 @@
+/* About page */
+.about-hero { display: grid; grid-template-columns: 1fr 300px; gap: 60px; align-items: center; padding-top: 80px; padding-bottom: 40px; }
+.about-photo { width: 300px; height: 300px; border-radius: 50%; overflow: hidden; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; }
+.about-steps { list-style: none; margin-top: 40px; }
+.about-step { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid #e2e8f0; }
+.about-when { font-size: 20px; font-weight: 700; letter-spacing: -0.6px; color: var(--magenta); }
+.about-step h3, .about-qa h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.72px; line-height: 1.2; margin-bottom: 8px; }
+.about-step div p, .about-qa p { font-size: 20px; line-height: 1.45; letter-spacing: -0.4px; color: #475569; max-width: 800px; }
+.about-qa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 32px; }
+.card-grid img.card-svg { top: 22px; bottom: 88px; height: calc(100% - 110px); }
+.about-link { color: var(--magenta); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1024px) {
+  .about-hero { grid-template-columns: 1fr 200px; gap: 32px; }
+  .about-photo { width: 200px; height: 200px; }
+  .about-qa { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 600px) {
+  .about-hero { grid-template-columns: 1fr; padding-top: 40px; }
+  .about-photo { order: -1; width: 140px; height: 140px; }
+  .about-step { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
+  .about-when { font-size: 16px; }
+  .about-step h3, .about-qa h3 { font-size: 20px; }
+  .about-step div p, .about-qa p { font-size: 16px; }
+}
